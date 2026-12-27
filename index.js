@@ -14,7 +14,6 @@
   const headerNav = document.querySelector('.index-header-nav');
   const modal = $('index-modal'), stage = $('index-stage'), modalCaption = $('index-modal-caption');
   const modalHeader = $('index-modal-header');
-  const info = $('index-info'), infoClose = $('index-info-close');
   const projectsById = new Map(window.PORTFOLIO_PROJECTS.map(p => [p.id, p]));
 
   // Left fixed-UI dynamic caption (PC only, >=1024px - see report), positioned via
@@ -311,7 +310,7 @@
     if (animating) queuedTarget = target === current ? null : target;
     else moveTo(target);
   }
-  const indexActive = () => modal.hidden && info.hidden;
+  const indexActive = () => modal.hidden;
 
   // Initial state: SEQUENCE[0], laid out without animating in.
   layoutSlides(0);
@@ -472,35 +471,12 @@
 
   // Safari/WebKit resolves :focus-visible on a script-focused element as true even when
   // the interaction that triggered it was a mouse click (see overview.js, which fixed
-  // the same bug on its own info-close button) - suppressed the same way here via the
+  // the same bug) - suppressed the same way here via the
   // shared .no-ring class/CSS rule from overview.css.
   function focusInitial(el, viaKeyboard) {
     el.classList.toggle('no-ring', !viaKeyboard);
     el.focus({preventScroll: true});
   }
-
-  // Information overlay: same content/structure/close-by-button-or-Escape behavior as
-  // overview.html's #info, reusing this file's own lock()/unlock() (which don't
-  // reference the project modal at all, so they apply equally here).
-  function openInfo(viaKeyboard) {
-    lock();
-    info.hidden = false;
-    brand.setAttribute('aria-expanded', 'true');
-    focusInitial(infoClose, viaKeyboard);
-  }
-  function closeInfo() {
-    if (info.hidden) return;
-    info.hidden = true;
-    brand.setAttribute('aria-expanded', 'false');
-    unlock();
-  }
-  brand.addEventListener('click', e => openInfo(e.detail === 0));
-  infoClose.addEventListener('click', closeInfo);
-  // Background-click close: e.target is the element the click actually landed on
-  // (unaffected by bubbling), so this only fires for a direct hit on #index-info
-  // itself, outside .info-columns and the close button - clicking any real content
-  // never closes it.
-  info.addEventListener('click', e => { if (e.target === info) closeInfo(); });
 
   function makeNode(m, project) {
     const node = document.createElement(m.type === 'video' ? 'video' : 'img');
@@ -643,12 +619,10 @@
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
       if (!modal.hidden) { e.preventDefault(); closeProject(); }
-      else if (!info.hidden) { e.preventDefault(); closeInfo(); }
       return;
     }
     if (modal.hidden) {
       // Index slide navigation from the keyboard (only while no overlay is open).
-      if (!info.hidden) return;
       if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); go(1); }
       else if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
       return;

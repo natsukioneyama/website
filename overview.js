@@ -6,6 +6,7 @@
   const $ = id => document.getElementById(id);
   const grid = $('grid'), modal = $('modal'), stage = $('stage'), info = $('info');
   const headerNav = document.querySelector('.index-header-nav');
+  const infoButton = $('nav-info');
   const sequence = window.PORTFOLIO_PROJECTS.flatMap(project => project.media.map(media => ({project, media})));
   const fine = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -148,10 +149,17 @@
     if (!sequence.length) return;
     const width = grid.clientWidth;
     const mobile = innerWidth <= 767;
-    const spacing = 12;
+    // 2カラム表示の値はoverview-sidebar.cssで管理。未定義なら従来の値
+    const css = getComputedStyle(document.body);
+    const cssNumber = (name, fallback) => {
+      const value = parseFloat(css.getPropertyValue(name));
+      return Number.isNaN(value) ? fallback : value;
+    };
+    const spacing = cssNumber('--side-grid-gap', 12);
+    const rowRatio = cssNumber('--side-row-ratio', 0);
     const options = {
       containerWidth: width,
-      targetRowHeight: mobile ? Math.min(240, width / 2) : 210,
+      targetRowHeight: mobile ? Math.min(240, width / 2) : rowRatio ? width * rowRatio : 210,
       boxSpacing: spacing,
     };
     const boxes = [];
@@ -192,7 +200,8 @@
   function lock(panel) {
     returnFocus = document.activeElement; scrollY = window.scrollY; active = panel;
     Object.assign(document.body.style, {position:'fixed', top:-scrollY+'px', width:'100%'});
-    $('overview').inert = true; $('info-toggle').inert = true; headerNav.inert = true;
+    // Infoはナビ・ヘッダーを残したまま表示するので、操作を止めるのはモーダルのときだけ
+    $('overview').inert = true; headerNav.inert = panel === modal;
     panel.hidden = false;
     syncVideos();
   }
@@ -211,8 +220,8 @@
   function close() {
     if (!active) return;
     disposeAll(); active.hidden = true; active = null; current = -1; gesture = null;
-    $('overview').inert = false; $('info-toggle').inert = false; headerNav.inert = false;
-    $('info-toggle').setAttribute('aria-expanded', 'false');
+    $('overview').inert = false; headerNav.inert = false;
+    infoButton.setAttribute('aria-expanded', 'false');
     Object.assign(document.body.style, {position:'', top:'', width:''});
     window.scrollTo(0,scrollY); returnFocus?.focus({preventScroll:true});
     syncVideos();
@@ -412,7 +421,7 @@
   // from the element's own live geometry (getBoundingClientRect + natural size), not
   // any fixed/hardcoded margin - it's what object-fit:contain itself computes
   // internally to place the image, just re-derived here so JS can test a point
-  // against it. A click on modal-brand/modal-footer/modal-close is never even IMG or
+  // against it. A click on modal-footer/modal-close is never even IMG or
   // VIDEO, so this block doesn't touch their existing behavior at all.
   function inContentRect(el, x, y) {
     const rect = el.getBoundingClientRect();
@@ -431,12 +440,18 @@
     }
     if (e.target.tagName === 'IMG' && !inContentRect(e.target, e.clientX, e.clientY)) close();
   });
-  $('info-toggle').addEventListener('click', event => {
+  infoButton.addEventListener('click', event => {
+    if (active === info) return;
     lock(info);
-    $('info-toggle').setAttribute('aria-expanded', 'true');
-    focusInitial($('info-close'), event.detail === 0);
+    infoButton.setAttribute('aria-expanded', 'true');
+    focusInitial(info, event.detail === 0);
   });
-  $('info-close').addEventListener('click', close);
+  // Info表示中のOVERVIEWは、再読み込みせずに元のスクロール位置の一覧へ戻る
+  headerNav.querySelector('[aria-current="page"]').addEventListener('click', event => {
+    if (active !== info || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    close();
+  });
   info.addEventListener('click', event => {
     if (event.target === info) close();
   });

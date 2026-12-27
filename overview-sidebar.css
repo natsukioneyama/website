@@ -1,0 +1,98 @@
+/* OVERVIEW実験：左ナビ＋右サムネイルの2カラム（PC・タブレット横）と、背景・Info・Lightbox（全サイズ）。
+   overview.htmlだけが読み込む。スマホ・タブレット縦の上部ヘッダーはoverview.cssの--ov-* */
+:root { background: #fff; }
+.overview-page { --nav-hover: #B5B5B5; } /* ナビのホバー時の文字色（全サイズ） */
+
+/* Info：ナビ・ヘッダー（z-index 9〜10）の下に敷く。左揃えの1カラム */
+.overview-page {
+  --info-top: calc(var(--ov-header-height) + 20px); /* 画面上端〜本文 */
+  --info-left: var(--ov-header-edge);               /* 本文の左余白（スマホ 20px / タブレット縦 24px） */
+  --info-right: var(--ov-header-edge);              /* 本文の右余白（最小値） */
+  --info-max-width: 640px;                          /* 本文の最大幅 */
+  --info-line-height: 1.35;
+  --info-gap: 28px;                                 /* ブロック同士の余白 */
+  --info-heading-gap: 14px;                         /* 見出し〜本文の余白 */
+}
+.overview-page > .info { z-index: 8; background: #fff; outline: none; }
+.overview-page .info-columns {
+  display: block;
+  width: auto;
+  max-width: calc(var(--info-max-width) + var(--info-left) + var(--info-right));
+  margin: 0;
+  padding: var(--info-top) max(var(--info-right), env(safe-area-inset-right)) max(40px, env(safe-area-inset-bottom)) max(var(--info-left), env(safe-area-inset-left));
+  line-height: var(--info-line-height);
+  overflow-wrap: break-word;
+}
+.overview-page .info-columns > * { margin: 0 0 var(--info-gap); text-align: left; }
+.overview-page .info-columns > .info-heading { margin-bottom: var(--info-heading-gap); }
+.overview-page .info-columns > .info-image { margin-bottom: 0; }
+
+/* Lightbox：Closeの上端位置と、背景の白の不透明度（1で完全な白。下げるほど後ろの一覧が透ける） */
+.overview-page {
+  --lightbox-close-top: 24px;
+  --lightbox-bg-opacity: 0.88;
+}
+.overview-page #modal { background: rgb(255 255 255 / var(--lightbox-bg-opacity)); }
+.overview-page #modal-close { top: max(var(--lightbox-close-top), env(safe-area-inset-top)); }
+/* 後ろに透けてキャプションやCloseと重なるため、表示中はタイトルとナビを隠す */
+.overview-page:has(#modal:not([hidden])) > :is(.brand, .header-bg, .index-header-nav) { visibility: hidden; }
+
+/* 2カラム表示。12.9/13インチのiPadは縦でも幅が1024px以上あるので、1100px以下は横向きのときだけ */
+@media (min-width: 1101px), (min-width: 1024px) and (orientation: landscape) {
+  /* ここの値を変えるだけで調整できる */
+  .overview-page {
+    --side-width: 21.75vw;        /* 左カラムの幅＝画像一覧の開始位置 */
+    --side-edge: 14px;            /* 左下サイトタイトルの左端 */
+    --side-nav-left: 22px;        /* ナビの左端 */
+    --side-nav-top: 50%;          /* ナビの縦の中心位置（50%で画面の真ん中） */
+    --side-nav-size: 14px;        /* ナビの文字サイズ */
+    --side-nav-weight: 700;       /* ナビの太さ */
+    --side-nav-gap: 8px;          /* ナビの項目間隔（文字の行と行のあいだ） */
+    --side-color: #000;           /* ナビの文字色 */
+    --side-grid-top: 50px;        /* 画像一覧の上余白 */
+    --side-grid-right: 42px;      /* 画像一覧の右余白 */
+    --side-grid-gap: 10px;        /* 画像間の余白（overview.jsが読む。px） */
+    --side-row-ratio: 0.185;      /* 行の高さの目安＝画像一覧の幅×この値（overview.jsが読む） */
+    --side-title-size: 12px;      /* 左下サイトタイトルの文字サイズ */
+    --side-title-bottom: 14px;    /* 左下サイトタイトルの下端 */
+    --side-title-color: #333;     /* 左下サイトタイトルの文字色 */
+  }
+
+  .overview-page {
+    --info-top: var(--side-grid-top);
+    --info-left: var(--side-width);
+    --info-right: 13vw;
+  }
+
+  .overview-page > .header-bg { display: none; }
+
+  .overview-page > .index-header-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--side-nav-gap);
+    top: var(--side-nav-top);
+    transform: translateY(-50%);
+    left: max(var(--side-nav-left), env(safe-area-inset-left));
+    right: auto;
+    color: var(--side-color);
+    font-size: var(--side-nav-size);
+    font-weight: var(--side-nav-weight);
+  }
+  .overview-page > .index-header-nav > *::before { inset: calc(var(--side-nav-gap) / -2) 0; }
+
+  /* サイトタイトルは左下へ */
+  .overview-page > .brand {
+    top: auto;
+    bottom: max(var(--side-title-bottom), env(safe-area-inset-bottom));
+    left: max(var(--side-edge), env(safe-area-inset-left));
+    color: var(--side-title-color);
+    font-size: var(--side-title-size);
+  }
+
+  #overview { padding: var(--side-grid-top) var(--side-grid-right) var(--side-grid-top) var(--side-width); }
+}
+
+@media (hover: hover) {
+  .overview-page > .index-header-nav > :hover { color: var(--nav-hover); }
+}

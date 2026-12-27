@@ -66,12 +66,14 @@
   }
 }
 
-/* INDEX画面自体はスクロールさせない（#index-info/#index-modalは自身の中でスクロール） */
+/* INDEX画面自体はスクロールさせない（#index-modalは自身の中でスクロール） */
 html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 
 /* Restore the original wordmark on Index; Inter remains the text font. */
-#index-brand, #index-info-close {
-  font-size: 16px;
+#index-brand {
+  /* 16px。幅が約378px未満のスマホだけ、左右10pxの余白を残して1行に収まるよう縮小（ロゴの幅は文字サイズの約22.4倍） */
+  font-size: min(16px, calc((100vw - 2 * var(--edge)) / 22.4));
+  white-space: nowrap;
   font-weight: bold;
 }
 

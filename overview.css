@@ -7,7 +7,7 @@ a { text-decoration: none; }
 button:focus-visible, a:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
 .no-ring:focus-visible { outline: none; }
 [hidden] { display: none !important; }
-/* Both pages anchor the nav to the Overview header's second line. */
+/* INDEXのナビとOVERVIEWのモーダル・Infoが使う寸法（OVERVIEWの通常ヘッダーは下の--ov-*） */
 :root {
   --brand-top: max(12px, env(safe-area-inset-top));
   --brand-line-height: 1.2;
@@ -82,7 +82,7 @@ button:focus-visible, a:focus-visible { outline: 1px solid currentColor; outline
   font-size: 10px;
 }
 
-#overview { padding: calc(var(--header-height) + 20px) var(--edge) max(var(--edge), env(safe-area-inset-bottom)); }
+#overview { padding: calc(var(--ov-header-height) + var(--ov-grid-gap)) var(--edge) max(var(--edge), env(safe-area-inset-bottom)); }
 #grid { position: relative; }
 .jl-item { display: block; margin: 0; }
 .jl-item img, .jl-item video { width: 100%; height: 100%; object-fit: contain; display: block; transform-origin: center; transition: transform 180ms ease; }
@@ -171,10 +171,40 @@ button:focus-visible, a:focus-visible { outline: 1px solid currentColor; outline
   }
 }
 
-/* Leave room when the Gothic wordmark wraps on narrow phones. */
-@media (max-width: 375px) {
-  :root { --nav-mobile-offset: 48px; }
+/* OVERVIEWの上部ヘッダー（スマホ・タブレット縦）：タイトル1行＋その下に左揃えのナビ。微調整は下の先頭8つの値で行う。
+   INDEXのナビ、モーダル、Infoは既存の--nav-top / --header-heightを使うので、ここの値の影響を受けない */
+.overview-page {
+  --ov-title-size: 18px;
+  --ov-nav-size: 12px;                                  /* ナビの文字サイズ */
+  --ov-nav-item-gap: 16px;                              /* ナビの項目間隔 */
+  --ov-header-top: max(18px, env(safe-area-inset-top)); /* 画面上端〜タイトル */
+  --ov-header-edge: var(--nav-edge);                    /* ヘッダーの左右余白（PC 24px / スマホ 20px） */
+  --ov-nav-gap: 8px;                                    /* タイトル〜ナビ */
+  --ov-header-pad-bottom: 13px;                         /* ナビ〜ヘッダー下端 */
+  --ov-grid-gap: 20px;                                  /* ヘッダー下端〜サムネイル */
+  --ov-nav-top: calc(var(--ov-header-top) + var(--ov-title-size) * var(--brand-line-height) + var(--ov-nav-gap));
+  --ov-header-height: calc(var(--ov-nav-top) + var(--ov-nav-size) * var(--brand-line-height) + var(--ov-header-pad-bottom));
 }
+.overview-page > .brand {
+  margin: 0;
+  top: var(--ov-header-top);
+  left: max(var(--ov-header-edge), env(safe-area-inset-left));
+  font-size: var(--ov-title-size);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.overview-page > .index-header-nav {
+  display: flex;
+  gap: var(--ov-nav-item-gap);
+  top: var(--ov-nav-top);
+  left: max(var(--ov-header-edge), env(safe-area-inset-left));
+  right: auto;
+  font-size: var(--ov-nav-size);
+}
+.overview-page > .index-header-nav > * { position: relative; }
+/* 見た目を変えずにタップできる範囲を広げる */
+.overview-page > .index-header-nav > *::before { content: ""; position: absolute; inset: -12px -8px; }
+.overview-page > .header-bg { height: var(--ov-header-height); }
 
 /* reduced motion設定時はhoverのscale transitionを無効化 */
 @media (prefers-reduced-motion: reduce) { .jl-item img, .jl-item video { transition: none; } }
