@@ -49,8 +49,9 @@
     --side-nav-weight: 700;       /* ナビの太さ */
     --side-nav-gap: 8px;          /* ナビの項目間隔（文字の行と行のあいだ） */
     --side-color: #000;           /* ナビの文字色 */
-    --side-grid-top: 50px;        /* 画像一覧の上余白 */
-    --side-grid-right: 42px;      /* 画像一覧の右余白 */
+    --side-grid-top: 10px;        /* 画像一覧の上余白 */
+    --side-grid-bottom: 50px;     /* 画像一覧の下余白 */
+    --side-grid-right: 10px;      /* 画像一覧の右余白 */
     --side-grid-gap: 10px;        /* 画像間の余白（overview.jsが読む。px） */
     --side-row-ratio: 0.185;      /* 行の高さの目安＝画像一覧の幅×この値（overview.jsが読む） */
     --side-title-size: 12px;      /* 左下サイトタイトルの文字サイズ */
@@ -59,7 +60,7 @@
   }
 
   .overview-page {
-    --info-top: var(--side-grid-top);
+    --info-top: 50px;
     --info-left: var(--side-width);
     --info-right: 13vw;
   }
@@ -90,7 +91,7 @@
     font-size: var(--side-title-size);
   }
 
-  #overview { padding: var(--side-grid-top) var(--side-grid-right) var(--side-grid-top) var(--side-width); }
+  #overview { padding: var(--side-grid-top) var(--side-grid-right) var(--side-grid-bottom) var(--side-width); }
 }
 
 @media (hover: hover) {
