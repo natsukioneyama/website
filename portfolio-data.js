@@ -9,7 +9,7 @@ window.PORTFOLIO_PROJECTS = [
     "line1": "Durimel",
     "line2": "",
     "media": [
-      { "type": "image", "thumb": "thmbs/moreorless/9_2026/durimel/01.webp", "full": "img/moreorless/9_2026/durimel/01.webp", "alt": "More or Less", "width": 283, "height": 350, "dataW": 969, "dataH": 1200 },
+      { "type": "image", "category": "cover", "thumb": "thmbs/moreorless/9_2026/durimel/01.webp", "full": "img/moreorless/9_2026/durimel/01.webp", "alt": "More or Less", "width": 283, "height": 350, "dataW": 969, "dataH": 1200 },
       { "type": "image", "thumb": "thmbs/moreorless/9_2026/durimel/02.webp", "full": "img/moreorless/9_2026/durimel/02.webp", "alt": "More or Less", "width": 274, "height": 350, "dataW": 938, "dataH": 1200 },
       { "type": "image", "thumb": "thmbs/moreorless/9_2026/durimel/03.webp", "full": "img/moreorless/9_2026/durimel/03.webp", "alt": "More or Less", "width": 282, "height": 350, "dataW": 968, "dataH": 1200 },
       { "type": "image", "thumb": "thmbs/moreorless/9_2026/durimel/04.webp", "full": "img/moreorless/9_2026/durimel/04.webp", "alt": "More or Less", "width": 288, "height": 350, "dataW": 986, "dataH": 1200 },
@@ -22,10 +22,8 @@ window.PORTFOLIO_PROJECTS = [
     "line1": "Felix Cooper",
     "line2": "",
     "media": [
-      { "type": "image", "thumb": "thmbs/modernweeklystyle/september2026/felixcooper_01/01.webp", "full": "img/modernweeklystyle/september2026/felixcooper_01/01.webp", "alt": "Modern Weekly Style", "width": 263, "height": 350, "dataW": 900, "dataH": 1200 },
-      { "type": "image", "thumb": "thmbs/modernweeklystyle/september2026/felixcooper_01/02.webp", "full": "img/modernweeklystyle/september2026/felixcooper_01/02.webp", "alt": "Modern Weekly Style", "width": 280, "height": 350, "dataW": 961, "dataH": 1200 },
-      { "type": "image", "thumb": "thmbs/modernweeklystyle/september2026/felixcooper_01/03.webp", "full": "img/modernweeklystyle/september2026/felixcooper_01/03.webp", "alt": "Modern Weekly Style", "width": 281, "height": 350, "dataW": 962, "dataH": 1200 }
-    ]
+      { "type": "image", "category": "cover", "thumb": "thmbs/modernweeklystyle/september2026/felixcooper_01/01.webp", "full": "img/modernweeklystyle/september2026/felixcooper_01/01.webp", "alt": "Modern Weekly Style", "width": 263, "height": 350, "dataW": 900, "dataH": 1200 },
+      { "type": "image", "thumb": "thmbs/modernweeklystyle/september2026/felixcooper_01/02.webp", "full": "img/modernweeklystyle/september2026/felixcooper_01/02.webp", "alt": "Modern Weekly Style", "width": 280, "height": 350, "dataW": 961, "dataH": 1200 }    ]
   },  
   {
     "id": "voguecs",
@@ -36,9 +34,19 @@ window.PORTFOLIO_PROJECTS = [
     "media": [
       { "type": "image", "thumb": "thmbs/voguecs/september2026/gosiaturczynska/01.webp", "full": "img/voguecs/september2026/gosiaturczynska/01.webp", "alt": "VOGUE CS", "width": 283, "height": 350, "dataW": 969, "dataH": 1200 },
       { "type": "image", "thumb": "thmbs/voguecs/september2026/gosiaturczynska/02.webp", "full": "img/voguecs/september2026/gosiaturczynska/02.webp", "alt": "VOGUE CS", "width": 283, "height": 350, "dataW": 969, "dataH": 1200 },
-      { "type": "image", "thumb": "thmbs/voguecs/september2026/gosiaturczynska/05.webp", "full": "img/voguecs/september2026/gosiaturczynska/05.webp", "alt": "VOGUE CS", "width": 283, "height": 350, "dataW": 969, "dataH": 1200 }
+      { "type": "video", "thumb": "thmbs/films/film-04.jpg", "src": "video/voguecs/gosiaturczynska.mp4", "small": "video/voguecs/gosiaturczynska-small.mp4", "alt": "VOGUE CS", "dataW": 1080, "dataH": 864 }
     ]
   },    
+  {
+    "id": "10+",
+    "category": "overview",
+    "title": "10+",
+    "line1": "Daniel Stier",
+    "line2": "",
+    "media": [
+      { "type": "image", "category": "cover", "thumb": "thmbs/10plus/2026/danielstier/01.webp", "full": "img/10plus/2026/danielstier/01.webp", "alt": "10+", "width": 252, "height": 350, "dataW": 865, "dataH": 1200 },
+      { "type": "image", "thumb": "thmbs/10plus/2026/danielstier/02.webp", "full": "img/10plus/2026/danielstier/02.webp", "alt": "10+", "width": 251, "height": 350, "dataW": 860, "dataH": 1200 }    ]
+  },
   {
     "id": "10-magazine",
     "category": "overview",
@@ -46,10 +54,9 @@ window.PORTFOLIO_PROJECTS = [
     "line1": "Ferry van der Nat",
     "line2": "",
     "media": [
-      { "type": "image", "thumb": "thmbs/10magazine/september_2026/01.webp", "full": "img/10magazine/september_2026/01.webp", "alt": "10magazine", "width": 268, "height": 350, "dataW": 920, "dataH": 1200 },
-      { "type": "image", "thumb": "thmbs/10magazine/september_2026/02.webp", "full": "img/10magazine/september_2026/02.webp", "alt": "10magazine", "width": 268, "height": 350, "dataW": 920, "dataH": 1200 },
-      { "type": "image", "thumb": "thmbs/10magazine/september_2026/03.webp", "full": "img/10magazine/september_2026/03.webp", "alt": "10magazine", "width": 268, "height": 350, "dataW": 920, "dataH": 1200 }    ]
-  },
+      { "type": "image", "category": "cover", "thumb": "thmbs/10magazine/september_2026/01.webp", "full": "img/10magazine/september_2026/01.webp", "alt": "10magazine", "width": 268, "height": 350, "dataW": 920, "dataH": 1200 },
+      { "type": "image", "thumb": "thmbs/10magazine/september_2026/02.webp", "full": "img/10magazine/september_2026/02.webp", "alt": "10magazine", "width": 268, "height": 350, "dataW": 920, "dataH": 1200 } ]
+    },
   {
     "id": "hube-frabonasia",
     "category": "overview",
@@ -82,13 +89,11 @@ window.PORTFOLIO_PROJECTS = [
     "media": [
       { "type": "image", "thumb": "thmbs/img/krzysztofjan_01/01.webp", "full": "img/img/krzysztofjan_01/01.webp", "alt": "krzysztofjan", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 },
       { "type": "image", "thumb": "thmbs/img/krzysztofjan_01/02.webp", "full": "img/img/krzysztofjan_01/02.webp", "alt": "krzysztofjan", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 },
-      { "type": "image", "thumb": "thmbs/img/krzysztofjan_01/03.webp", "full": "img/img/krzysztofjan_01/03.webp", "alt": "krzysztofjan", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 },
-      { "type": "image", "thumb": "thmbs/img/krzysztofjan_01/05.webp", "full": "img/img/krzysztofjan_01/05.webp", "alt": "krzysztofjan", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 }
-    ]
+      { "type": "image", "thumb": "thmbs/img/krzysztofjan_01/03.webp", "full": "img/img/krzysztofjan_01/03.webp", "alt": "krzysztofjan", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 }    ]
   },
   {
     "id": "carl-diner",
-    "category": "overview",
+    "category": ["overview", "beauty"],
     "title": "Carl Diner",
     "line1": "",
     "line2": "",
@@ -100,8 +105,30 @@ window.PORTFOLIO_PROJECTS = [
     ]
   },
   {
+    "id": "marine-leroy",
+    "category": ["overview", "beauty"],
+    "title": "",
+    "line1": "Marine Leroy",
+    "line2": "",
+    "media": [
+      { "type": "image", "thumb": "thmbs/beauty/marineleroy/01.webp", "full": "img/beauty/marineleroy/01.webp", "alt": "Marine Leroy", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 },
+      { "type": "image", "thumb": "thmbs/beauty/marineleroy/02.webp", "full": "img/beauty/marineleroy/02.webp", "alt": "Marine Leroy", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 }
+    ]
+  },
+  {
+    "id": "10+-daniel-stier-02",
+    "category": ["overview", "beauty"],
+    "title": "10+",
+    "line1": "Daniel Stier",
+    "line2": "",
+    "media": [
+      { "type": "image", "thumb": "thmbs/10plus/2026/danielstier_02/01.webp", "full": "img/10plus/2026/danielstier_02/01.webp", "alt": "10+", "width": 264, "height": 350, "dataW": 904, "dataH": 1200 },
+      { "type": "image", "thumb": "thmbs/10plus/2026/danielstier_02/02.webp", "full": "img/10plus/2026/danielstier_02/02.webp", "alt": "10+", "width": 261, "height": 350, "dataW": 893, "dataH": 1200 }
+    ]
+  },
+  {
     "id": "beauty",
-    "category": "overview",
+    "category": ["overview", "beauty"],
     "title": "Beauty",
     "line1": "",
     "line2": "",
@@ -135,6 +162,16 @@ window.PORTFOLIO_PROJECTS = [
       { "type": "image", "thumb": "thmbs/beautypapers/01/01.webp", "full": "img/beautypapers/01/01.webp", "alt": "beautypapers", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 },
       { "type": "image", "thumb": "thmbs/beautypapers/01/02.webp", "full": "img/beautypapers/01/02.webp", "alt": "beautypapers", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 },
       { "type": "image", "thumb": "thmbs/beautypapers/01/04.webp", "full": "img/beautypapers/01/04.webp", "alt": "beautypapers", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 }
+    ]
+  },
+  {
+    "id": "film-king-kong",
+    "category": "moving-image",
+    "title": "KING KONG",
+    "line1": "",
+    "line2": "",
+    "media": [
+      { "type": "video", "thumb": "thmbs/films/film-02.jpg", "src": "video/kingkong/carlifetherapy.mp4", "small": "video/kingkong/carlifetherapy-small.mp4", "alt": "", "dataW": 1280, "dataH": 720 }
     ]
   },
   {
@@ -185,8 +222,7 @@ window.PORTFOLIO_PROJECTS = [
     "line2": "",
     "media": [
       { "type": "image", "thumb": "thmbs/numerochina/01/01.webp", "full": "img/numerochina/01/01.webp", "alt": "numerochina", "width": 270, "height": 350, "dataW": 925, "dataH": 1200 },
-      { "type": "image", "thumb": "thmbs/numerochina/01/04.webp", "full": "img/numerochina/01/04.webp", "alt": "numerochina", "width": 350, "height": 227, "dataW": 1200, "dataH": 779 },
-      { "type": "image", "thumb": "thmbs/numerochina/01/05.webp", "full": "img/numerochina/01/05.webp", "alt": "numerochina", "width": 350, "height": 227, "dataW": 1200, "dataH": 779 }
+      { "type": "image", "thumb": "thmbs/numerochina/01/02.webp", "full": "img/numerochina/01/02.webp", "alt": "numerochina", "width": 350, "height": 227, "dataW": 1200, "dataH": 779 }
     ]
   },
   {
@@ -196,8 +232,18 @@ window.PORTFOLIO_PROJECTS = [
     "line1": "Ward Ivan Rafik",
     "line2": "",
     "media": [
-      { "type": "image", "thumb": "thmbs/voguemexico/01/01.webp", "full": "img/voguemexico/01/01.webp", "alt": "voguemexico", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 },
+      { "type": "image", "category": "cover", "thumb": "thmbs/voguemexico/01/01.webp", "full": "img/voguemexico/01/01.webp", "alt": "voguemexico", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 },
       { "type": "image", "thumb": "thmbs/voguemexico/01/02.webp", "full": "img/voguemexico/01/02.webp", "alt": "voguemexico", "width": 350, "height": 263, "dataW": 1200, "dataH": 900 }
+    ]
+  },
+  {
+    "id": "film-numero-switzerland-homme",
+    "category": "moving-image",
+    "title": "NUMERO SWITZERLAND HOMME",
+    "line1": "",
+    "line2": "",
+    "media": [
+      { "type": "video", "thumb": "thmbs/films/numeroswitzerlandhomme01.jpg", "src": "video/numeroswitzerlandhomme/01.mp4", "small": "video/numeroswitzerlandhomme/01-small.mp4", "alt": "", "dataW": 1278, "dataH": 720 }
     ]
   },
   {
@@ -207,12 +253,9 @@ window.PORTFOLIO_PROJECTS = [
     "line1": "Boris Ovini",
     "line2": "",
     "media": [
-      { "type": "image", "thumb": "thmbs/numeroberlin/visionary/10.webp", "full": "img/numeroberlin/visionary/10.webp", "alt": "numeroberlin", "width": 282, "height": 350, "dataW": 966, "dataH": 1200 },
-      { "type": "image", "thumb": "thmbs/numeroberlin/visionary/01.webp", "full": "img/numeroberlin/visionary/01.webp", "alt": "numeroberlin", "width": 263, "height": 350, "dataW": 750, "dataH": 1000 },
-      { "type": "image", "thumb": "thmbs/numeroberlin/visionary/02.webp", "full": "img/numeroberlin/visionary/02.webp", "alt": "numeroberlin", "width": 350, "height": 255, "dataW": 1000, "dataH": 728 },
-      { "type": "image", "thumb": "thmbs/numeroberlin/visionary/03.webp", "full": "img/numeroberlin/visionary/03.webp", "alt": "numeroberlin", "width": 350, "height": 233, "dataW": 1000, "dataH": 667 },
-      { "type": "image", "thumb": "thmbs/numeroberlin/visionary/04.webp", "full": "img/numeroberlin/visionary/04.webp", "alt": "numeroberlin", "width": 233, "height": 350, "dataW": 667, "dataH": 1000 },
-      { "type": "image", "thumb": "thmbs/numeroberlin/visionary/07.webp", "full": "img/numeroberlin/visionary/07.webp", "alt": "numeroberlin", "width": 350, "height": 233, "dataW": 1000, "dataH": 667 }
+      { "type": "image", "category": "cover", "thumb": "thmbs/numeroberlin/visionary/01.webp", "full": "img/numeroberlin/visionary/01.webp", "alt": "numeroberlin", "width": 282, "height": 350, "dataW": 966, "dataH": 1200 },
+      { "type": "image", "thumb": "thmbs/numeroberlin/visionary/02.webp", "full": "img/numeroberlin/visionary/02.webp", "alt": "numeroberlin", "width": 233, "height": 350, "dataW": 667, "dataH": 1000 },
+      { "type": "image", "thumb": "thmbs/numeroberlin/visionary/03.webp", "full": "img/numeroberlin/visionary/03.webp", "alt": "numeroberlin", "width": 350, "height": 233, "dataW": 1000, "dataH": 667 }
     ]
   },
   {

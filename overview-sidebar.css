@@ -1,7 +1,13 @@
 /* OVERVIEW実験：左ナビ＋右サムネイルの2カラム（PC・タブレット横）と、背景・Info・Lightbox（全サイズ）。
    overview.htmlだけが読み込む。スマホ・タブレット縦の上部バーの高さはoverview.cssの--ov-* */
 :root { background: #fff; }
-.overview-page { --nav-hover: #B5B5B5; } /* ナビのホバー時の文字色（全サイズ） */
+.overview-page {
+  --nav-hover: #9d0303;           /* ナビと左下の名前のホバー時の文字色 */
+  --nav-current: #B5B5B5;         /* ナビの現在表示中の項目の文字色（全サイズ） */
+}
+/* 現在表示中の項目。INFOを開いているあいだは、ページ名ではなくINFO / CONTACTをグレーにする */
+.overview-page > .index-header-nav > #nav-info[aria-expanded="true"],
+.overview-page > .index-header-nav:not(:has(> [aria-expanded="true"])) > [aria-current="page"] { color: var(--nav-current); }
 
 /* Info：ナビ・ヘッダー（z-index 9〜10）の下に敷く。左揃えの1カラム */
 .overview-page {
@@ -134,6 +140,13 @@
   .single-cap span { display: block; }
 }
 
+/* COVER・BEAUTY・MOVING IMAGEで横に並べる数の基準（3か2）。EDITORIALはOVERVIEWと同じ並べ方。縦向きのスマホ・タブレットは1列表示 */
+.overview-page {
+  --film-columns: 3;              /* MOVING IMAGE（moving-image.html） */
+  --cover-columns: 3;             /* COVER（cover.html） */
+  --beauty-columns: 3;            /* BEAUTY（beauty.html） */
+}
+
 /* 2カラム表示。12.9/13インチのiPadは縦でも幅が1024px以上あるので、1100px以下は横向きのときだけ */
 @media (min-width: 1101px), (min-width: 1024px) and (orientation: landscape) {
   /* ここの値を変えるだけで調整できる */
@@ -187,10 +200,13 @@
     color: var(--side-title-color);
     font-size: var(--side-title-size);
   }
+  /* INDEXへのリンク。見た目を変えずにクリックできる範囲を広げる */
+  .overview-page > .brand > a::before { content: ""; position: absolute; inset: -12px; }
 
   #overview { padding: var(--side-grid-top) var(--side-grid-right) var(--side-grid-bottom) var(--side-width); }
 }
 
 @media (hover: hover) {
   .overview-page > .index-header-nav > :hover { color: var(--nav-hover); }
+  .overview-page > .brand > a:hover { color: var(--nav-hover); }
 }

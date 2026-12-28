@@ -29,7 +29,7 @@
       label: '[NEWEST FEATURED PROJECT]',
       lines: [
         'MORE OR LESS',
-        '#9 2026 COVER STORY',
+        '#9 2026',
         'DURIMEL'
       ]
     },

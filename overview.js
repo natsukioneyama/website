@@ -9,7 +9,20 @@
   const infoButton = $('nav-info');
   const navToggle = $('nav-toggle');
   let menuOpen = false;
-  const sequence = window.PORTFOLIO_PROJECTS.flatMap(project => project.media.map(media => ({project, media})));
+  // カテゴリーのページも同じスクリプトを使い、portfolio-data.jsから該当するものだけを並べる
+  // moving-image.html＝動画すべて／beauty.html＝categoryに"beauty"を含む写真／editorial.html＝それ以外の写真すべて
+  // cover.html＝categoryに"cover"を含む写真（EDITORIALやBEAUTYにもそのまま出る）
+  // categoryは"overview"でも["overview", "beauty"]でもよい。mediaの1枚に書いたものは、作品のcategoryに足される
+  const view = document.body.dataset.view;
+  const inView = ({project, media}) => {
+    if (!view) return true;
+    if (media.type === 'video') return view === 'moving-image';
+    const categories = [project.category, media.category].flat();
+    return view === 'editorial' ? !categories.includes('beauty') : view !== 'moving-image' && categories.includes(view);
+  };
+  // COVER・BEAUTY・MOVING IMAGEは1行2〜3点で大きく並べる。EDITORIALはOVERVIEWと同じ並べ方
+  const largeRows = ['cover', 'beauty', 'moving-image'].includes(view);
+  const sequence = window.PORTFOLIO_PROJECTS.flatMap(project => project.media.map(media => ({project, media}))).filter(inView);
   const fine = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   // 1列表示（スマホ・タブレット縦）かどうか。条件はoverview-sidebar.cssの--single-column
@@ -94,7 +107,7 @@
     button.type = 'button';
     const isVideo = m.type === 'video';
     const mediaLabel = isVideo ? 'Play film' : `Open image ${project.media.indexOf(m) + 1}`;
-    button.dataset.label = `${mediaLabel} · ${project.title}`;
+    button.dataset.label = [mediaLabel, project.title].filter(Boolean).join(' · ');
     button.setAttribute('aria-label', button.dataset.label);
     button.dataset.w = m.dataW; button.dataset.h = m.dataH;
     const node = document.createElement(isVideo ? 'video' : 'img');
@@ -104,7 +117,7 @@
       node.playsInline = true;
       node.preload = 'none';
       if (m.thumb) node.poster = m.thumb;
-      node.src = m.src;
+      // srcはsetSingle()が表示モードに合わせて設定
       videos.add(node);
       observer.observe(node);
     } else {
@@ -173,9 +186,16 @@
       if (!single) button.removeAttribute('aria-pressed');
       button.setAttribute('aria-label', single
         ? [project.title, project.line1, project.line2].filter(Boolean).join(', ') : button.dataset.label);
-      if (media.type === 'video') return;
+      if (media.type === 'video') {
+        // 一覧とスマホの1列表示は軽い動画。タブレットの1列表示は大きく出るので高画質（Lightboxも高画質）
+        const video = button.querySelector('video');
+        const videoSrc = single && innerWidth > 767 ? media.src : media.small || media.src;
+        if (video.getAttribute('src') !== videoSrc) video.src = videoSrc;
+        return;
+      }
       const image = button.querySelector('img');
-      const src = single ? media.full : media.thumb;
+      // 1行2〜3点の並べ方は1枚が大きいので、横並びでも大きい画像を使う
+      const src = single || largeRows ? media.full : media.thumb;
       // 読み込み済みの大きい画像は、サムネイル表示に戻ってもそのまま使う
       if (image.getAttribute('src') === src || (!single && image.naturalWidth)) return;
       image.src = src;
@@ -195,6 +215,7 @@
     setSingle(nextSingle);
     layout();
     rendered = true;
+    syncVideos();
     if (!anchor) return;
     const offset = parseFloat(getComputedStyle($('overview')).paddingTop);
     const y = Math.max(0, anchor.getBoundingClientRect().top - document.body.getBoundingClientRect().top - offset);
@@ -240,7 +261,23 @@
       top += result.containerHeight + spacing;
     }
 
-    for (const { media } of sequence) {
+    // COVER・BEAUTY・MOVING IMAGE：1行を必ず2〜3点にする（基準は--cover-columns / --beauty-columns / --film-columns。1点だけ余る行は作らない）
+    function placeLargeRows() {
+      const items = sequence.map(({ media }) => ({ aspectRatio: media.dataW / media.dataH }));
+      const columns = cssNumber({ cover: '--cover-columns', beauty: '--beauty-columns' }[view] || '--film-columns', 3);
+      while (items.length) {
+        const left = items.length;
+        const count = left <= 3 ? left : left === 4 ? 2 : columns;
+        const row = items.splice(0, count);
+        const ratio = row.reduce((sum, item) => sum + item.aspectRatio, 0);
+        options.targetRowHeight = (width - spacing * (count - 1)) / ratio;
+        options.targetRowHeightTolerance = 0;
+        placeRows(row);
+      }
+    }
+
+    if (largeRows) placeLargeRows();
+    else for (const { media } of sequence) {
       const aspectRatio = media.dataW / media.dataH;
       if (mobile && media.type === 'video') {
         placeRows(photos);
