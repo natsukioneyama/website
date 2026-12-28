@@ -12,6 +12,8 @@
   --info-line-height: 1.35;
   --info-gap: 28px;                                 /* ブロック同士の余白 */
   --info-heading-gap: 14px;                         /* 見出し〜本文の余白 */
+  --info-name-size: 18px;                           /* 一番上の名前・肩書きの文字サイズ */
+  --info-name-gap: 12px;                            /* 肩書き〜紹介文の余白 */
 }
 .overview-page > .info { z-index: 8; background: #fff; outline: none; }
 .overview-page .info-columns {
@@ -25,6 +27,12 @@
 }
 .overview-page .info-columns > * { margin: 0 0 var(--info-gap); text-align: left; }
 .overview-page .info-columns > .info-heading { margin-bottom: var(--info-heading-gap); }
+.overview-page .info-columns > .info-name {
+  margin-bottom: var(--info-name-gap);
+  font-size: var(--info-name-size);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
 .overview-page .info-columns > .info-image { margin-bottom: 0; }
 
 /* Lightbox：Closeの上端位置と、背景の白の不透明度（1で完全な白。下げるほど後ろの一覧が透ける） */
