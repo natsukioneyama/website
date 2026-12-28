@@ -253,8 +253,8 @@ window.PORTFOLIO_PROJECTS = [
     {
     "id": "beauty-lucie-rox",
     "category": ["overview", "beauty"],
-    "title": "BEAUTY",
-    "line1": "Lucie Rox",
+    "title": "Lucie Rox",
+    "line1": "",
     "line2": "",
     "media": [
       { "type": "image", "thumb": "thmbs/beauty/lucierox/03.webp", "full": "img/beauty/lucierox/03.webp", "alt": "Lucie Rox", "width": 350, "height": 257, "dataW": 1200, "dataH": 881 },
