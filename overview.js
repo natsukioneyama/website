@@ -63,7 +63,7 @@
   }
   const videos = new Set();
   const visibleVideos = new Set();
-  let player = null; // 1列表示のMOVING IMAGEで開く全画面プレーヤー
+  let player = null; // 1列表示で動画をタップしたときの全画面プレーヤー
 
   function syncVideos() {
     for (const video of videos) {
@@ -144,7 +144,7 @@
     button.addEventListener('mouseleave', () => { if (fine()) clearGroupHighlight(); });
     button.addEventListener('click', e => {
       if (single) {
-        if (view === 'moving-image') playFullscreen(index); else toggleCredit(index);
+        if (isVideo) playFullscreen(index); else toggleCredit(index);
         return;
       }
       if (fine() || e.detail === 0 || selected === index) {
@@ -167,7 +167,7 @@
     clearGroupHighlight();
   });
 
-  // 1列表示のMOVING IMAGE：タップした動画を、端末標準の全画面プレーヤーで再生する（高画質の全編）
+  // 1列表示：タップした動画を、端末標準の全画面プレーヤーで再生する（高画質の全編）
   function playFullscreen(index) {
     player?.dispatchEvent(new Event('closeplayer'));
     const { media } = sequence[index];
@@ -218,8 +218,8 @@
     buttons.forEach((button, i) => {
       const { project, media } = sequence[i];
       toggleCredit(i, false);
-      if (!single || view === 'moving-image') button.removeAttribute('aria-pressed');
-      button.setAttribute('aria-label', single && view !== 'moving-image'
+      if (!single || media.type === 'video') button.removeAttribute('aria-pressed');
+      button.setAttribute('aria-label', single && media.type !== 'video'
         ? [project.title, project.line1, project.line2].filter(Boolean).join(', ') : button.dataset.label);
       if (media.type === 'video') {
         // 一覧とスマホの1列表示は軽い動画。タブレットの1列表示は大きく出るので高画質（Lightboxも高画質）
