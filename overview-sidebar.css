@@ -1,5 +1,5 @@
 /* OVERVIEW実験：左ナビ＋右サムネイルの2カラム（PC・タブレット横）と、背景・Info・Lightbox（全サイズ）。
-   overview.htmlだけが読み込む。スマホ・タブレット縦の上部ヘッダーはoverview.cssの--ov-* */
+   overview.htmlだけが読み込む。スマホ・タブレット縦の上部バーの高さはoverview.cssの--ov-* */
 :root { background: #fff; }
 .overview-page { --nav-hover: #B5B5B5; } /* ナビのホバー時の文字色（全サイズ） */
 
@@ -35,7 +35,96 @@
 .overview-page #modal { background: rgb(255 255 255 / var(--lightbox-bg-opacity)); }
 .overview-page #modal-close { top: max(var(--lightbox-close-top), env(safe-area-inset-top)); }
 /* 後ろに透けてキャプションやCloseと重なるため、表示中はタイトルとナビを隠す */
-.overview-page:has(#modal:not([hidden])) > :is(.brand, .header-bg, .index-header-nav) { visibility: hidden; }
+.overview-page:has(#modal:not([hidden])) > :is(.brand, .header-bg, .nav-toggle, .index-header-nav) { visibility: hidden; }
+
+/* 上部バーと、右上アイコンで開くメニュー（下の2カラム表示以外すべて） */
+.nav-toggle { display: none; }
+@media (max-width: 1023.98px), (max-width: 1100px) and (orientation: portrait) {
+  .overview-page {
+    --menu-size: 14px;            /* メニューの文字サイズ */
+    --menu-item-pad: 11px;        /* 各項目の上下の余白（タップ範囲） */
+    --menu-edge: max(var(--edge), env(safe-area-inset-right)); /* アイコン・項目の右端＝写真の右端 */
+    --menu-duration: 220ms;
+  }
+  .overview-page > .brand { display: none; }
+
+  .nav-toggle {
+    display: block;
+    position: fixed;
+    z-index: 11;
+    top: env(safe-area-inset-top);
+    right: calc(var(--menu-edge) - 11px);
+    width: 44px;
+    height: var(--ov-bar-height);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .nav-toggle span {
+    position: absolute;
+    left: 11px;
+    top: calc(50% - 0.75px);
+    width: 22px;
+    height: 1.5px;
+    background: #000;
+    transition: transform var(--menu-duration) ease, opacity var(--menu-duration) ease;
+  }
+  .nav-toggle span:first-child { transform: translateY(-6px); }
+  .nav-toggle span:last-child { transform: translateY(6px); }
+  /* 開いているあいだは×になる */
+  .nav-toggle.is-open span:first-child { transform: rotate(45deg); }
+  .nav-toggle.is-open span:nth-child(2) { opacity: 0; }
+  .nav-toggle.is-open span:last-child { transform: rotate(-45deg); }
+
+  .overview-page > .index-header-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0;
+    top: var(--ov-header-height);
+    left: 0;
+    right: 0;
+    padding: 0 var(--menu-edge) 12px;
+    background: #fff;
+    font-size: var(--menu-size);
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path var(--menu-duration) ease, visibility 0s var(--menu-duration);
+  }
+  .overview-page > .index-header-nav.is-open {
+    visibility: visible;
+    clip-path: inset(0);
+    transition: clip-path var(--menu-duration) ease, visibility 0s;
+  }
+  .overview-page > .index-header-nav > * { padding: var(--menu-item-pad) 0; }
+  .overview-page > .index-header-nav > *::before { inset: 0 0 0 -60px; }
+  .overview-page:has(.index-header-nav.is-open) > .header-bg { background: #fff; }
+}
+@media (prefers-reduced-motion: reduce) { .overview-page { --menu-duration: 0ms !important; } }
+
+/* 1列表示（スマホ・タブレットの縦向き）：写真を1枚ずつ画面幅で並べ、Lightboxは開かない。
+   写真をタップすると、写真が消えて左上にキャプションが出る（もう一度タップで戻る）。
+   overview.jsが--single-columnを読んで切り替える */
+.single-cap { display: none; }
+@media (max-width: 1100px) and (orientation: portrait) {
+  .overview-page {
+    --single-column: 1;
+    --single-gap: 24px;           /* 写真どうしの余白（px） */
+    --single-cap-size: 11px;      /* キャプションの文字サイズ（Lightboxと同じ） */
+  }
+  .jl-item { touch-action: manipulation; }
+  .jl-item.is-credit > :is(img, video) { visibility: hidden; }
+  .jl-item.is-credit > .single-cap { display: block; }
+  .single-cap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    max-width: 100%;
+    font-size: var(--single-cap-size);
+    line-height: 1.25;
+    text-align: left;
+    text-transform: uppercase;
+  }
+  .single-cap span { display: block; }
+}
 
 /* 2カラム表示。12.9/13インチのiPadは縦でも幅が1024px以上あるので、1100px以下は横向きのときだけ */
 @media (min-width: 1101px), (min-width: 1024px) and (orientation: landscape) {

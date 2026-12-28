@@ -7,9 +7,13 @@
   const grid = $('grid'), modal = $('modal'), stage = $('stage'), info = $('info');
   const headerNav = document.querySelector('.index-header-nav');
   const infoButton = $('nav-info');
+  const navToggle = $('nav-toggle');
+  let menuOpen = false;
   const sequence = window.PORTFOLIO_PROJECTS.flatMap(project => project.media.map(media => ({project, media})));
   const fine = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 1列表示（スマホ・タブレット縦）かどうか。条件はoverview-sidebar.cssの--single-column
+  let single = false;
   let selected = -1, current = -1, active = null, returnFocus, scrollY = 0;
   let wheelSum = 0, wheelLast = 0, wheelCooldown = 0, gesture = null;
   // Two-node slide transition state: `liveNode` is the settled, currently-visible media
@@ -90,7 +94,8 @@
     button.type = 'button';
     const isVideo = m.type === 'video';
     const mediaLabel = isVideo ? 'Play film' : `Open image ${project.media.indexOf(m) + 1}`;
-    button.setAttribute('aria-label', `${mediaLabel} · ${project.title}`);
+    button.dataset.label = `${mediaLabel} · ${project.title}`;
+    button.setAttribute('aria-label', button.dataset.label);
     button.dataset.w = m.dataW; button.dataset.h = m.dataH;
     const node = document.createElement(isVideo ? 'video' : 'img');
     if (isVideo) {
@@ -103,8 +108,7 @@
       videos.add(node);
       observer.observe(node);
     } else {
-      node.src = m.thumb;
-      node.alt = '';
+      node.alt = ''; // srcはsetSingle()が表示モードに合わせて設定
       node.width = m.width;
       node.height = m.height;
       node.loading = 'lazy';
@@ -122,9 +126,10 @@
     // Hovering highlights this button's whole project, not just itself. Moving the
     // pointer between two thumbnails of the same project fires mouseleave and
     // mouseenter back to back before the next paint, so nothing flickers in between.
-    button.addEventListener('mouseenter', () => { if (fine()) setGroupHighlight(project.id); });
+    button.addEventListener('mouseenter', () => { if (fine() && !single) setGroupHighlight(project.id); });
     button.addEventListener('mouseleave', () => { if (fine()) clearGroupHighlight(); });
     button.addEventListener('click', e => {
+      if (single) { toggleCredit(index); return; }
       if (fine() || e.detail === 0 || selected === index) {
         selected = -1;
         clearGroupHighlight();
@@ -145,8 +150,57 @@
     clearGroupHighlight();
   });
 
+  // 1列表示：タップした写真を隠して同じ場所にキャプションを出す。もう一度タップで写真に戻る
+  function toggleCredit(index, show = !buttons[index].classList.contains('is-credit')) {
+    const button = buttons[index];
+    if (show && !button.querySelector('.single-cap')) {
+      const cap = document.createElement('span'); cap.className = 'single-cap';
+      caption(cap, index);
+      button.append(cap);
+    }
+    button.classList.toggle('is-credit', show);
+    button.setAttribute('aria-pressed', String(show));
+  }
+  // 1列表示では大きい画像を使い、写真をタップしてもLightboxは開かない
+  function setSingle(value) {
+    single = value;
+    selected = -1;
+    clearGroupHighlight();
+    if (single && active === modal) close();
+    buttons.forEach((button, i) => {
+      const { project, media } = sequence[i];
+      toggleCredit(i, false);
+      if (!single) button.removeAttribute('aria-pressed');
+      button.setAttribute('aria-label', single
+        ? [project.title, project.line1, project.line2].filter(Boolean).join(', ') : button.dataset.label);
+      if (media.type === 'video') return;
+      const image = button.querySelector('img');
+      const src = single ? media.full : media.thumb;
+      // 読み込み済みの大きい画像は、サムネイル表示に戻ってもそのまま使う
+      if (image.getAttribute('src') === src || (!single && image.naturalWidth)) return;
+      image.src = src;
+    });
+  }
+
+  let rendered = false;
   function render() {
     if (!sequence.length) return;
+    const nextSingle = getComputedStyle(document.body).getPropertyValue('--single-column').trim() === '1';
+    if (rendered && nextSingle === single) { layout(); return; }
+    // 回転などで表示が切り替わっても、見ていた写真の位置を保つ
+    // （Lightbox表示中はその写真、それ以外は画面の一番上に見えている写真）
+    const anchor = active === modal ? buttons[current]
+      : rendered && (active ? scrollY : window.scrollY) > 0
+        ? buttons.find(button => button.getBoundingClientRect().bottom > 120) : null;
+    setSingle(nextSingle);
+    layout();
+    rendered = true;
+    if (!anchor) return;
+    const offset = parseFloat(getComputedStyle($('overview')).paddingTop);
+    const y = Math.max(0, anchor.getBoundingClientRect().top - document.body.getBoundingClientRect().top - offset);
+    if (active) { scrollY = y; document.body.style.top = -y + 'px'; } else window.scrollTo(0, y);
+  }
+  function layout() {
     const width = grid.clientWidth;
     const mobile = innerWidth <= 767;
     // 2カラム表示の値はoverview-sidebar.cssで管理。未定義なら従来の値
@@ -162,15 +216,28 @@
       targetRowHeight: mobile ? Math.min(240, width / 2) : rowRatio ? width * rowRatio : 210,
       boxSpacing: spacing,
     };
+    if (single) {
+      const gap = cssNumber('--single-gap', 24);
+      let y = 0;
+      sequence.forEach(({ media }, i) => {
+        const height = width * media.dataH / media.dataW;
+        Object.assign(buttons[i].style, {
+          position: 'absolute', left: '0px', top: y + 'px', width: width + 'px', height: height + 'px',
+        });
+        y += height + gap;
+      });
+      grid.style.height = (y - gap) + 'px';
+      return;
+    }
     const boxes = [];
     let top = 0;
     let photos = [];
 
     function placeRows(items) {
       if (!items.length) return;
-      const layout = window.justifiedLayout(items, options);
-      boxes.push(...layout.boxes.map(box => ({ ...box, top: box.top + top })));
-      top += layout.containerHeight + spacing;
+      const result = window.justifiedLayout(items, options);
+      boxes.push(...result.boxes.map(box => ({ ...box, top: box.top + top })));
+      top += result.containerHeight + spacing;
     }
 
     for (const { media } of sequence) {
@@ -194,8 +261,35 @@
     }));
   }
   let resizeTimer;
-  addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(render, 150); });
+  addEventListener('resize', () => { setMenu(false); clearTimeout(resizeTimer); resizeTimer = setTimeout(render, 150); });
   render();
+
+  // 右上のメニュー（スマホ・タブレット縦）。Info表示中のアイコンは×になり、Infoを閉じる
+  function syncToggle() {
+    const open = menuOpen || active === info;
+    navToggle.classList.toggle('is-open', open);
+    navToggle.setAttribute('aria-expanded', String(menuOpen));
+    navToggle.setAttribute('aria-label', active === info ? 'Close info' : menuOpen ? 'Close menu' : 'Menu');
+  }
+  function setMenu(open) {
+    if (menuOpen === open) return;
+    menuOpen = open;
+    headerNav.classList.toggle('is-open', open);
+    syncToggle();
+  }
+  navToggle.addEventListener('click', () => { if (active === info) close(); else setMenu(!menuOpen); });
+  headerNav.addEventListener('click', () => setMenu(false));
+  // メニューの外をタップしたら閉じるだけにして、下の写真は反応させない
+  document.addEventListener('click', event => {
+    if (!menuOpen || headerNav.contains(event.target) || navToggle.contains(event.target)) return;
+    event.preventDefault(); event.stopPropagation();
+    setMenu(false);
+  }, true);
+  addEventListener('scroll', () => setMenu(false), { passive: true });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !menuOpen) return;
+    setMenu(false); navToggle.focus();
+  });
 
   function lock(panel) {
     returnFocus = document.activeElement; scrollY = window.scrollY; active = panel;
@@ -203,6 +297,7 @@
     // Infoはナビ・ヘッダーを残したまま表示するので、操作を止めるのはモーダルのときだけ
     $('overview').inert = true; headerNav.inert = panel === modal;
     panel.hidden = false;
+    syncToggle();
     syncVideos();
   }
   function releaseVideo(node) {
@@ -223,6 +318,7 @@
     $('overview').inert = false; headerNav.inert = false;
     infoButton.setAttribute('aria-expanded', 'false');
     Object.assign(document.body.style, {position:'', top:'', width:''});
+    syncToggle();
     window.scrollTo(0,scrollY); returnFocus?.focus({preventScroll:true});
     syncVideos();
   }
@@ -443,6 +539,8 @@
   infoButton.addEventListener('click', event => {
     if (active === info) return;
     lock(info);
+    // メニューから開いた場合、閉じたあとのフォーカスはアイコンへ（キーボード操作のみ）
+    if (event.detail === 0 && getComputedStyle(navToggle).display !== 'none') returnFocus = navToggle;
     infoButton.setAttribute('aria-expanded', 'true');
     focusInitial(info, event.detail === 0);
   });
