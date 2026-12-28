@@ -63,10 +63,11 @@
   }
   const videos = new Set();
   const visibleVideos = new Set();
+  let player = null; // 1列表示のMOVING IMAGEで開く全画面プレーヤー
 
   function syncVideos() {
     for (const video of videos) {
-      if (!active && !document.hidden && visibleVideos.has(video)) {
+      if (!active && !player && !document.hidden && visibleVideos.has(video)) {
         if (video.paused) video.play().catch(() => {});
       } else {
         video.pause();
@@ -142,7 +143,10 @@
     button.addEventListener('mouseenter', () => { if (fine() && !single) setGroupHighlight(project.id); });
     button.addEventListener('mouseleave', () => { if (fine()) clearGroupHighlight(); });
     button.addEventListener('click', e => {
-      if (single) { toggleCredit(index); return; }
+      if (single) {
+        if (view === 'moving-image') playFullscreen(index); else toggleCredit(index);
+        return;
+      }
       if (fine() || e.detail === 0 || selected === index) {
         selected = -1;
         clearGroupHighlight();
@@ -162,6 +166,37 @@
     selected = -1;
     clearGroupHighlight();
   });
+
+  // 1列表示のMOVING IMAGE：タップした動画を、端末標準の全画面プレーヤーで再生する（高画質の全編）
+  function playFullscreen(index) {
+    player?.dispatchEvent(new Event('closeplayer'));
+    const { media } = sequence[index];
+    const video = document.createElement('video');
+    player = video;
+    video.className = 'fullscreen-player';
+    video.controls = true;
+    video.muted = true; // 音はプレーヤーのスピーカーのボタンで出す
+    if (media.thumb) video.poster = media.thumb;
+    video.src = media.src;
+    video.style.cssText = buttons[index].style.cssText;
+    const end = () => {
+      if (player !== video) return;
+      player = null;
+      video.pause(); video.removeAttribute('src'); video.load(); video.remove();
+      syncVideos();
+    };
+    video.addEventListener('webkitendfullscreen', end);
+    video.addEventListener('fullscreenchange', () => { if (document.fullscreenElement !== video) end(); });
+    video.addEventListener('error', end);
+    // 全画面にならない環境ではその場で再生し、再生が終わるか別の動画をタップすると元に戻る
+    video.addEventListener('closeplayer', end);
+    video.addEventListener('ended', () => { if (!document.fullscreenElement && !video.webkitDisplayingFullscreen) end(); });
+    grid.append(video);
+    syncVideos();
+    // iPhoneはplaysinlineのない動画を再生すると、自動で全画面になる。iPadやAndroidは全画面を指定する
+    video.requestFullscreen?.().catch(end);
+    video.play().catch(() => { if (!document.fullscreenElement && !video.webkitDisplayingFullscreen) end(); });
+  }
 
   // 1列表示：タップした写真を隠して同じ場所にキャプションを出す。もう一度タップで写真に戻る
   function toggleCredit(index, show = !buttons[index].classList.contains('is-credit')) {
@@ -183,8 +218,8 @@
     buttons.forEach((button, i) => {
       const { project, media } = sequence[i];
       toggleCredit(i, false);
-      if (!single) button.removeAttribute('aria-pressed');
-      button.setAttribute('aria-label', single
+      if (!single || view === 'moving-image') button.removeAttribute('aria-pressed');
+      button.setAttribute('aria-label', single && view !== 'moving-image'
         ? [project.title, project.line1, project.line2].filter(Boolean).join(', ') : button.dataset.label);
       if (media.type === 'video') {
         // 一覧とスマホの1列表示は軽い動画。タブレットの1列表示は大きく出るので高画質（Lightboxも高画質）
