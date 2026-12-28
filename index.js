@@ -44,7 +44,7 @@
     'voguecs': {
       label: '[FEATURED PROJECT]',
       lines: [
-        'VOGUE CZECHOSLOVAKIA',
+        'VOGUE CS',
         'OCTOBER ISSUE 2026', 
         'GOSIA TURCZYNSKA'
       ]

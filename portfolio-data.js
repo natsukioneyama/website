@@ -184,7 +184,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     "id": "numero-china-carla-rossi",
     "category": "overview",
-    "title": "NUMERO CHINA",
+    "title": "NUMÉRO CHINA",
     "line1": "Carla Rossi",
     "line2": "",
     "media": [
@@ -206,7 +206,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     "id": "film-numero-switzerland-homme",
     "category": "moving-image",
-    "title": "NUMERO SWITZERLAND HOMME",
+    "title": "NUMÉRO SWITZERLAND HOMME",
     "line1": "",
     "line2": "",
     "media": [
@@ -216,7 +216,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     "id": "numero-berlin-boris-ovini",
     "category": "overview",
-    "title": "NUMERO BERLIN",
+    "title": "NUMÉRO BERLIN",
     "line1": "Boris Ovini",
     "line2": "",
     "media": [
