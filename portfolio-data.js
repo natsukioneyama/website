@@ -105,6 +105,19 @@ window.PORTFOLIO_PROJECTS = [
     ]
   },
   {
+    "id": "beauty-lucie-rox",
+    "category": ["overview", "beauty"],
+    "title": "BEAUTY",
+    "line1": "Lucie Rox",
+    "line2": "",
+    "media": [
+      { "type": "image", "thumb": "thmbs/beauty/lucierox/01.webp", "full": "img/beauty/lucierox/01.webp", "alt": "Lucie Rox", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 },
+      { "type": "image", "thumb": "thmbs/beauty/lucierox/02.webp", "full": "img/beauty/lucierox/02.webp", "alt": "Lucie Rox", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 },
+      { "type": "image", "thumb": "thmbs/beauty/lucierox/03.webp", "full": "img/beauty/lucierox/03.webp", "alt": "Lucie Rox", "width": 350, "height": 257, "dataW": 1200, "dataH": 881 },
+      { "type": "image", "thumb": "thmbs/beauty/lucierox/04.webp", "full": "img/beauty/lucierox/04.webp", "alt": "Lucie Rox", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 }
+    ]
+  },
+  {
     "id": "marine-leroy",
     "category": ["overview", "beauty"],
     "title": "",
@@ -193,26 +206,6 @@ window.PORTFOLIO_PROJECTS = [
     "media": [
       { "type": "image", "thumb": "thmbs/portmagazine/isuue38/audelebarbey/01.webp", "full": "img/portmagazine/isuue38/audelebarbey/01.webp", "alt": "audelebarbey", "width": 263, "height": 350, "dataW": 900, "dataH": 1200 },
       { "type": "image", "thumb": "thmbs/portmagazine/isuue38/audelebarbey/03.webp", "full": "img/portmagazine/isuue38/audelebarbey/03.webp", "alt": "audelebarbey", "width": 350, "height": 233, "dataW": 1200, "dataH": 800 }    ]
-  },
-  {
-    "id": "office-jesper-lund",
-    "category": "overview",
-    "title": "Office",
-    "line1": "Jesper Lund",
-    "line2": "",
-    "media": [
-      { "type": "image", "thumb": "thmbs/office/ofiicexkeen/01.webp", "full": "img/office/ofiicexkeen/01.webp", "alt": "JesperLund", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 },
-      { "type": "image", "thumb": "thmbs/office/ofiicexkeen/02.webp", "full": "img/office/ofiicexkeen/02.webp", "alt": "JesperLund", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 }    ]
-  },
-  {
-    "id": "marrknull-aw26-jumbo-tsui",
-    "category": "overview",
-    "title": "MARRKNULL AW26",
-    "line1": "Jumbo Tsui",
-    "line2": "",
-    "media": [
-      { "type": "image", "thumb": "thmbs/marrknull/AW26/01.webp", "full": "img/marrknull/AW26/01.webp", "alt": "maarknullaw26", "width": 264, "height": 350, "dataW": 905, "dataH": 1200 },
-      { "type": "image", "thumb": "thmbs/marrknull/AW26/02.webp", "full": "img/marrknull/AW26/02.webp", "alt": "maarknullaw26", "width": 264, "height": 350, "dataW": 907, "dataH": 1200 }    ]
   },
   {
     "id": "numero-china-carla-rossi",

@@ -140,11 +140,10 @@
   .single-cap span { display: block; }
 }
 
-/* COVER・BEAUTY・MOVING IMAGEで横に並べる数の基準（3か2）。EDITORIALはOVERVIEWと同じ並べ方。縦向きのスマホ・タブレットは1列表示 */
+/* COVER・MOVING IMAGEで横に並べる数の基準（3か2）。EDITORIAL・BEAUTYはOVERVIEWと同じ並べ方。縦向きのスマホ・タブレットは1列表示 */
 .overview-page {
   --film-columns: 3;              /* MOVING IMAGE（moving-image.html） */
   --cover-columns: 3;             /* COVER（cover.html） */
-  --beauty-columns: 3;            /* BEAUTY（beauty.html） */
 }
 
 /* 2カラム表示。12.9/13インチのiPadは縦でも幅が1024px以上あるので、1100px以下は横向きのときだけ */

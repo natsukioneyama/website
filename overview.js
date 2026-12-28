@@ -20,8 +20,8 @@
     const categories = [project.category, media.category].flat();
     return view === 'editorial' ? !categories.includes('beauty') : view !== 'moving-image' && categories.includes(view);
   };
-  // COVER・BEAUTY・MOVING IMAGEは1行2〜3点で大きく並べる。EDITORIALはOVERVIEWと同じ並べ方
-  const largeRows = ['cover', 'beauty', 'moving-image'].includes(view);
+  // COVER・MOVING IMAGEは1行2〜3点で大きく並べる。EDITORIAL・BEAUTYはOVERVIEWと同じ並べ方
+  const largeRows = ['cover', 'moving-image'].includes(view);
   const sequence = window.PORTFOLIO_PROJECTS.flatMap(project => project.media.map(media => ({project, media}))).filter(inView);
   const fine = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -296,10 +296,10 @@
       top += result.containerHeight + spacing;
     }
 
-    // COVER・BEAUTY・MOVING IMAGE：1行を必ず2〜3点にする（基準は--cover-columns / --beauty-columns / --film-columns。1点だけ余る行は作らない）
+    // COVER・MOVING IMAGE：1行を必ず2〜3点にする（基準は--cover-columns / --film-columns。1点だけ余る行は作らない）
     function placeLargeRows() {
       const items = sequence.map(({ media }) => ({ aspectRatio: media.dataW / media.dataH }));
-      const columns = cssNumber({ cover: '--cover-columns', beauty: '--beauty-columns' }[view] || '--film-columns', 3);
+      const columns = cssNumber(view === 'cover' ? '--cover-columns' : '--film-columns', 3);
       while (items.length) {
         const left = items.length;
         const count = left <= 3 ? left : left === 4 ? 2 : columns;
