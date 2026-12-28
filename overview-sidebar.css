@@ -151,7 +151,7 @@
   /* ここの値を変えるだけで調整できる */
   .overview-page {
     --side-width: 21.75vw;        /* 左カラムの幅＝画像一覧の開始位置 */
-    --side-edge: 14px;            /* 左下サイトタイトルの左端 */
+    --side-edge: 22px;            /* 左下サイトタイトルの左端（ナビとそろえる） */
     --side-nav-left: 22px;        /* ナビの左端 */
     --side-nav-top: 50%;          /* ナビの縦の中心位置（50%で画面の真ん中） */
     --side-nav-size: 14px;        /* ナビの文字サイズ */
@@ -163,9 +163,9 @@
     --side-grid-right: 10px;      /* 画像一覧の右余白 */
     --side-grid-gap: 10px;        /* 画像間の余白（overview.jsが読む。px） */
     --side-row-ratio: 0.185;      /* 行の高さの目安＝画像一覧の幅×この値（overview.jsが読む） */
-    --side-title-size: 12px;      /* 左下サイトタイトルの文字サイズ */
+    --side-title-size: 10px;      /* 左下サイトタイトルの文字サイズ（最大。画面が狭いと写真に重ならないように縮む） */
     --side-title-bottom: 14px;    /* 左下サイトタイトルの下端 */
-    --side-title-color: #333;     /* 左下サイトタイトルの文字色 */
+    --side-title-color: #000;     /* 左下サイトタイトルの文字色 */
   }
 
   .overview-page {
@@ -197,8 +197,12 @@
     bottom: max(var(--side-title-bottom), env(safe-area-inset-bottom));
     left: max(var(--side-edge), env(safe-area-inset-left));
     color: var(--side-title-color);
-    font-size: var(--side-title-size);
+    /* INDEXのロゴと同じ表記。ロゴの幅は文字サイズの約22.4倍 */
+    font-size: min(var(--side-title-size), calc((var(--side-width) - var(--side-edge) - 12px) / 22.4));
+    font-weight: bold;
+    letter-spacing: normal;
   }
+  .brand-initial { font-family: "UnifrakturMaguntia", serif; font-weight: 400; font-size: 2em; }
   /* INDEXへのリンク。見た目を変えずにクリックできる範囲を広げる */
   .overview-page > .brand > a::before { content: ""; position: absolute; inset: -12px; }
 

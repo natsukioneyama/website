@@ -92,32 +92,6 @@ window.PORTFOLIO_PROJECTS = [
       { "type": "image", "thumb": "thmbs/img/krzysztofjan_01/03.webp", "full": "img/img/krzysztofjan_01/03.webp", "alt": "krzysztofjan", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 }    ]
   },
   {
-    "id": "carl-diner",
-    "category": ["overview", "beauty"],
-    "title": "Carl Diner",
-    "line1": "",
-    "line2": "",
-    "media": [
-      { "type": "image", "thumb": "thmbs/img/carldiner_01/01.webp", "full": "img/img/carldiner_01/01.webp", "alt": "carldiner", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 },
-      { "type": "image", "thumb": "thmbs/img/carldiner_01/02.webp", "full": "img/img/carldiner_01/02.webp", "alt": "carldiner", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 },
-      { "type": "image", "thumb": "thmbs/img/carldiner_01/03.webp", "full": "img/img/carldiner_01/03.webp", "alt": "carldiner", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 },
-      { "type": "image", "thumb": "thmbs/img/carldiner_01/04.webp", "full": "img/img/carldiner_01/04.webp", "alt": "carldiner", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 }
-    ]
-  },
-  {
-    "id": "beauty-lucie-rox",
-    "category": ["overview", "beauty"],
-    "title": "BEAUTY",
-    "line1": "Lucie Rox",
-    "line2": "",
-    "media": [
-      { "type": "image", "thumb": "thmbs/beauty/lucierox/01.webp", "full": "img/beauty/lucierox/01.webp", "alt": "Lucie Rox", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 },
-      { "type": "image", "thumb": "thmbs/beauty/lucierox/02.webp", "full": "img/beauty/lucierox/02.webp", "alt": "Lucie Rox", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 },
-      { "type": "image", "thumb": "thmbs/beauty/lucierox/03.webp", "full": "img/beauty/lucierox/03.webp", "alt": "Lucie Rox", "width": 350, "height": 257, "dataW": 1200, "dataH": 881 },
-      { "type": "image", "thumb": "thmbs/beauty/lucierox/04.webp", "full": "img/beauty/lucierox/04.webp", "alt": "Lucie Rox", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 }
-    ]
-  },
-  {
     "id": "marine-leroy",
     "category": ["overview", "beauty"],
     "title": "",
@@ -263,6 +237,31 @@ window.PORTFOLIO_PROJECTS = [
       { "type": "image", "thumb": "thmbs/sanstitle/001/03.webp", "full": "img/sanstitle/001/03.webp", "alt": "sanstitle", "width": 233, "height": 350, "dataW": 800, "dataH": 1200 }
     ]
   },
+      {
+    "id": "carl-diner",
+    "category": ["overview", "beauty"],
+    "title": "Carl Diner",
+    "line1": "",
+    "line2": "",
+    "media": [
+      { "type": "image", "thumb": "thmbs/img/carldiner_01/01.webp", "full": "img/img/carldiner_01/01.webp", "alt": "carldiner", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 },
+      { "type": "image", "thumb": "thmbs/img/carldiner_01/02.webp", "full": "img/img/carldiner_01/02.webp", "alt": "carldiner", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 },
+      { "type": "image", "thumb": "thmbs/img/carldiner_01/03.webp", "full": "img/img/carldiner_01/03.webp", "alt": "carldiner", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 },
+      { "type": "image", "thumb": "thmbs/img/carldiner_01/04.webp", "full": "img/img/carldiner_01/04.webp", "alt": "carldiner", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 }
+    ]
+  },
+    {
+    "id": "beauty-lucie-rox",
+    "category": ["overview", "beauty"],
+    "title": "BEAUTY",
+    "line1": "Lucie Rox",
+    "line2": "",
+    "media": [
+      { "type": "image", "thumb": "thmbs/beauty/lucierox/03.webp", "full": "img/beauty/lucierox/03.webp", "alt": "Lucie Rox", "width": 350, "height": 257, "dataW": 1200, "dataH": 881 },
+      { "type": "image", "thumb": "thmbs/beauty/lucierox/04.webp", "full": "img/beauty/lucierox/04.webp", "alt": "Lucie Rox", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 }
+    ]
+  },
+
   // Preview films (start).
   /*
   {
