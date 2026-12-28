@@ -33,6 +33,7 @@
 }
 .overview-page .info-columns > * { margin: 0 0 var(--info-gap); text-align: left; }
 .overview-page .info-columns > .info-heading { margin-bottom: var(--info-heading-gap); }
+.overview-page .info-columns > .bio:has(+ .bio) { margin-bottom: 1.25em; } /* プロフィールの段落と段落のあいだ */
 .overview-page .info-columns > .info-name {
   margin-bottom: var(--info-name-gap);
   font-size: var(--info-name-size);
