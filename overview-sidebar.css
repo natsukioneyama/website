@@ -141,9 +141,8 @@
   .single-cap span { display: block; }
 }
 
-/* COVER・MOVING IMAGEで横に並べる数の基準（3か2）。EDITORIAL・BEAUTYはOVERVIEWと同じ並べ方。縦向きのスマホ・タブレットは1列表示 */
+/* COVERで横に並べる数の基準（3か2）。EDITORIAL・BEAUTYはOVERVIEWと同じ並べ方。縦向きのスマホ・タブレットは1列表示 */
 .overview-page {
-  --film-columns: 3;              /* MOVING IMAGE（moving-image.html） */
   --cover-columns: 3;             /* COVER（cover.html） */
 }
 

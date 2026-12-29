@@ -33,8 +33,7 @@ window.PORTFOLIO_PROJECTS = [
     "line2": "",
     "media": [
       { "type": "image", "thumb": "thmbs/voguecs/september2026/gosiaturczynska/01.webp", "full": "img/voguecs/september2026/gosiaturczynska/01.webp", "alt": "VOGUE CS", "width": 283, "height": 350, "dataW": 969, "dataH": 1200 },
-      { "type": "image", "thumb": "thmbs/voguecs/september2026/gosiaturczynska/02.webp", "full": "img/voguecs/september2026/gosiaturczynska/02.webp", "alt": "VOGUE CS", "width": 283, "height": 350, "dataW": 969, "dataH": 1200 },
-      { "type": "video", "thumb": "thmbs/films/film-04.jpg", "src": "video/voguecs/gosiaturczynska.mp4", "small": "video/voguecs/gosiaturczynska-small.mp4", "alt": "VOGUE CS", "dataW": 1080, "dataH": 864 }
+      { "type": "image", "thumb": "thmbs/voguecs/september2026/gosiaturczynska/02.webp", "full": "img/voguecs/september2026/gosiaturczynska/02.webp", "alt": "VOGUE CS", "width": 283, "height": 350, "dataW": 969, "dataH": 1200 }
     ]
   },    
   {
@@ -102,6 +101,16 @@ window.PORTFOLIO_PROJECTS = [
       { "type": "image", "thumb": "thmbs/beauty/marineleroy/02.webp", "full": "img/beauty/marineleroy/02.webp", "alt": "Marine Leroy", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 }
     ]
   },
+    {
+    "id": "givenchybeauty",
+    "category": ["overview", "beauty"],
+    "title": "Givenchy Beauty",
+    "line1": "",
+    "line2": "",
+    "media": [
+      { "type": "image", "thumb": "thmbs/beauty/beauty02/01.webp", "full": "img/beauty/beauty02/01.webp", "alt": "Givenchy Beauty", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 }
+    ]
+  },
   {
     "id": "10+-daniel-stier-02",
     "category": ["overview", "beauty"],
@@ -152,16 +161,6 @@ window.PORTFOLIO_PROJECTS = [
     ]
   },
   {
-    "id": "film-king-kong",
-    "category": "moving-image",
-    "title": "KING KONG",
-    "line1": "",
-    "line2": "",
-    "media": [
-      { "type": "video", "thumb": "thmbs/films/film-02.jpg", "src": "video/kingkong/carlifetherapy.mp4", "small": "video/kingkong/carlifetherapy-small.mp4", "alt": "", "dataW": 1280, "dataH": 720 }
-    ]
-  },
-  {
     "id": "costume-sascha-oda",
     "category": "overview",
     "title": "",
@@ -204,16 +203,6 @@ window.PORTFOLIO_PROJECTS = [
     ]
   },
   {
-    "id": "film-numero-switzerland-homme",
-    "category": "moving-image",
-    "title": "NUMÉRO SWITZERLAND HOMME",
-    "line1": "",
-    "line2": "",
-    "media": [
-      { "type": "video", "thumb": "thmbs/films/numeroswitzerlandhomme01.jpg", "src": "video/numeroswitzerlandhomme/01.mp4", "small": "video/numeroswitzerlandhomme/01-small.mp4", "alt": "", "dataW": 1278, "dataH": 720 }
-    ]
-  },
-  {
     "id": "numero-berlin-boris-ovini",
     "category": "overview",
     "title": "NUMÉRO BERLIN",
@@ -239,7 +228,7 @@ window.PORTFOLIO_PROJECTS = [
   },
       {
     "id": "carl-diner",
-    "category": ["overview", "beauty"],
+    "category": "overview",
     "title": "Carl Diner",
     "line1": "",
     "line2": "",
@@ -259,6 +248,16 @@ window.PORTFOLIO_PROJECTS = [
     "media": [
       { "type": "image", "thumb": "thmbs/beauty/lucierox/03.webp", "full": "img/beauty/lucierox/03.webp", "alt": "Lucie Rox", "width": 350, "height": 257, "dataW": 1200, "dataH": 881 },
       { "type": "image", "thumb": "thmbs/beauty/lucierox/04.webp", "full": "img/beauty/lucierox/04.webp", "alt": "Lucie Rox", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 }
+    ]
+  },
+  {
+    "id": "voguecs-film",
+    "category": "overview",
+    "title": "VOGUE CS",
+    "line1": "Gosia Turczynska",
+    "line2": "",
+    "media": [
+      { "type": "video", "thumb": "thmbs/films/film-04.jpg", "src": "video/voguecs/gosiaturczynska.mp4", "small": "video/voguecs/gosiaturczynska-small.mp4", "alt": "VOGUE CS", "dataW": 1080, "dataH": 864 }
     ]
   },
 

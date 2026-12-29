@@ -10,18 +10,18 @@
   const navToggle = $('nav-toggle');
   let menuOpen = false;
   // カテゴリーのページも同じスクリプトを使い、portfolio-data.jsから該当するものだけを並べる
-  // moving-image.html＝動画すべて／beauty.html＝categoryに"beauty"を含む写真／editorial.html＝それ以外の写真すべて
+  // beauty.html＝categoryに"beauty"を含む写真／editorial.html＝それ以外の写真すべて
   // cover.html＝categoryに"cover"を含む写真（EDITORIALやBEAUTYにもそのまま出る）
   // categoryは"overview"でも["overview", "beauty"]でもよい。mediaの1枚に書いたものは、作品のcategoryに足される
   const view = document.body.dataset.view;
   const inView = ({project, media}) => {
     if (!view) return true;
-    if (media.type === 'video') return view === 'moving-image';
+    if (media.type === 'video') return false; // 動画はOVERVIEWだけに出す
     const categories = [project.category, media.category].flat();
-    return view === 'editorial' ? !categories.includes('beauty') : view !== 'moving-image' && categories.includes(view);
+    return view === 'editorial' ? !categories.includes('beauty') : categories.includes(view);
   };
-  // COVER・MOVING IMAGEは1行2〜3点で大きく並べる。EDITORIAL・BEAUTYはOVERVIEWと同じ並べ方
-  const largeRows = ['cover', 'moving-image'].includes(view);
+  // COVERは1行2〜3点で大きく並べる。EDITORIAL・BEAUTYはOVERVIEWと同じ並べ方
+  const largeRows = view === 'cover';
   const sequence = window.PORTFOLIO_PROJECTS.flatMap(project => project.media.map(media => ({project, media}))).filter(inView);
   const fine = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -296,10 +296,10 @@
       top += result.containerHeight + spacing;
     }
 
-    // COVER・MOVING IMAGE：1行を必ず2〜3点にする（基準は--cover-columns / --film-columns。1点だけ余る行は作らない）
+    // COVER：1行を必ず2〜3点にする（基準は--cover-columns。1点だけ余る行は作らない）
     function placeLargeRows() {
       const items = sequence.map(({ media }) => ({ aspectRatio: media.dataW / media.dataH }));
-      const columns = cssNumber(view === 'cover' ? '--cover-columns' : '--film-columns', 3);
+      const columns = cssNumber('--cover-columns', 3);
       while (items.length) {
         const left = items.length;
         const count = left <= 3 ? left : left === 4 ? 2 : columns;
