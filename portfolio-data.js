@@ -2,7 +2,7 @@
 // Array order is the continuous modal sequence, preserved from the html12.02 source of truth.
 // dataW/dataH are actual full-image pixel dimensions (not thumb-sized placeholders as in html12.02).
 window.PORTFOLIO_PROJECTS = [
-    {
+  {
     "id": "more-or-less",
     "category": "overview",
     "title": "MORE OR LESS",
@@ -14,7 +14,7 @@ window.PORTFOLIO_PROJECTS = [
       { "type": "image", "thumb": "thmbs/moreorless/9_2026/durimel/03.webp", "full": "img/moreorless/9_2026/durimel/03.webp", "alt": "More or Less", "width": 282, "height": 350, "dataW": 968, "dataH": 1200 },
       { "type": "image", "thumb": "thmbs/moreorless/9_2026/durimel/04.webp", "full": "img/moreorless/9_2026/durimel/04.webp", "alt": "More or Less", "width": 288, "height": 350, "dataW": 986, "dataH": 1200 },
      ]
-  },  
+  },
   {
     "id": "marine-leroy",
     "category": ["overview", "beauty"],
@@ -25,7 +25,7 @@ window.PORTFOLIO_PROJECTS = [
       { "type": "image", "thumb": "thmbs/beauty/marineleroy/01.webp", "full": "img/beauty/marineleroy/01.webp", "alt": "Marine Leroy", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 },
       { "type": "image", "thumb": "thmbs/beauty/marineleroy/02.webp", "full": "img/beauty/marineleroy/02.webp", "alt": "Marine Leroy", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 }
     ]
-  },  
+  },
   {
     "id": "modern-weekly-style",
     "category": "overview",
@@ -36,8 +36,8 @@ window.PORTFOLIO_PROJECTS = [
       { "type": "image", "category": "cover", "thumb": "thmbs/modernweeklystyle/september2026/felixcooper_01/01.webp", "full": "img/modernweeklystyle/september2026/felixcooper_01/01.webp", "alt": "Modern Weekly Style", "width": 263, "height": 350, "dataW": 900, "dataH": 1200 },
       { "type": "image", "thumb": "thmbs/modernweeklystyle/september2026/felixcooper_01/02.webp", "full": "img/modernweeklystyle/september2026/felixcooper_01/02.webp", "alt": "Modern Weekly Style", "width": 280, "height": 350, "dataW": 961, "dataH": 1200 },
       { "type": "image", "category": "cover", "thumb": "thmbs/modernweeklystyle/september2026/felixcooper_01/03.webp", "full": "img/modernweeklystyle/september2026/felixcooper_01/03.webp", "alt": "Modern Weekly Style", "width": 263, "height": 350, "dataW": 900, "dataH": 1200 }    ]
-  }, 
-    {
+  },
+  {
     "id": "voguecs",
     "category": "overview",
     "title": "VOGUE CS",
@@ -59,8 +59,8 @@ window.PORTFOLIO_PROJECTS = [
       { "type": "image", "category": "cover", "thumb": "thmbs/10magazine/september_2026/01.webp", "full": "img/10magazine/september_2026/01.webp", "alt": "10magazine", "width": 268, "height": 350, "dataW": 920, "dataH": 1200 },
       { "type": "image", "thumb": "thmbs/10magazine/september_2026/02.webp", "full": "img/10magazine/september_2026/02.webp", "alt": "10magazine", "width": 268, "height": 350, "dataW": 920, "dataH": 1200 },
       { "type": "image", "thumb": "thmbs/10magazine/september_2026/03.webp", "full": "img/10magazine/september_2026/03.webp", "alt": "10magazine", "width": 267, "height": 350, "dataW": 914, "dataH": 1200 } ]
-    },   
-      {
+  },
+  {
     "id": "10+",
     "category": "overview",
     "title": "10+",
@@ -82,7 +82,7 @@ window.PORTFOLIO_PROJECTS = [
       { "type": "image", "thumb": "thmbs/beauty/beauty01/03.webp", "full": "img/beauty/beauty01/03.webp", "alt": "beauty", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 }
     ]
   },
-    {
+  {
     "id": "vogue-mexico-ward-ivan-rafik",
     "category": "overview",
     "title": "VOGUE MEXICO",
@@ -94,6 +94,19 @@ window.PORTFOLIO_PROJECTS = [
     ]
   },
   {
+    "id": "carl-diner",
+    "category": ["overview", "beauty"],
+    "title": "Carl Diner",
+    "line1": "",
+    "line2": "",
+    "media": [
+      { "type": "image", "thumb": "thmbs/img/carldiner_01/07.webp", "full": "img/img/carldiner_01/07.webp", "alt": "carldiner", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 },
+      { "type": "image", "thumb": "thmbs/img/carldiner_01/02.webp", "full": "img/img/carldiner_01/02.webp", "alt": "carldiner", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 },
+      { "type": "image", "thumb": "thmbs/img/carldiner_01/03.webp", "full": "img/img/carldiner_01/03.webp", "alt": "carldiner", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 },
+      { "type": "image", "thumb": "thmbs/img/carldiner_01/04.webp", "full": "img/img/carldiner_01/04.webp", "alt": "carldiner", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 }
+    ]
+  },
+  {
     "id": "hube-frabonasia",
     "category": "overview",
     "title": "HUBE",
@@ -102,7 +115,7 @@ window.PORTFOLIO_PROJECTS = [
     "media": [
       { "type": "image", "thumb": "thmbs/hube/october2026/frabonasia_01/01.webp", "full": "img/hube/october2026/frabonasia_01/01.webp", "alt": "Hube", "width": 300, "height": 200, "dataW": 1200, "dataH": 800 }    ]
   },
-    {
+  {
     "id": "vogue-adria-danilo-pavlovic",
     "category": "overview",
     "title": "VOGUE ADRIA",
@@ -112,7 +125,7 @@ window.PORTFOLIO_PROJECTS = [
       { "type": "image", "thumb": "thmbs/vogueadria/summer2026/03.webp", "full": "img/vogueadria/summer2026/03.webp", "alt": "Danilo Pavlovic", "width": 350, "height": 283, "dataW": 1200, "dataH": 969 }
     ]
   },
-    {
+  {
     "id": "replica-man-pavel-golik",
     "category": "overview",
     "title": "REPLICA MAN",
@@ -134,7 +147,6 @@ window.PORTFOLIO_PROJECTS = [
       { "type": "image", "thumb": "thmbs/10plus/2026/danielstier_02/02.webp", "full": "img/10plus/2026/danielstier_02/02.webp", "alt": "10+", "width": 261, "height": 350, "dataW": 893, "dataH": 1200 }
     ]
   },
-  
   {
     "id": "numero-berlin-boris-ovini",
     "category": "overview",
@@ -147,7 +159,7 @@ window.PORTFOLIO_PROJECTS = [
       { "type": "image", "thumb": "thmbs/numeroberlin/visionary/03.webp", "full": "img/numeroberlin/visionary/03.webp", "alt": "numeroberlin", "width": 350, "height": 233, "dataW": 1000, "dataH": 667 }
     ]
   },
-    {
+  {
     "id": "beauty-papers-jeremie-monnier",
     "category": "overview",
     "title": "BEAUTY PAPERS",
@@ -158,8 +170,8 @@ window.PORTFOLIO_PROJECTS = [
       { "type": "image", "thumb": "thmbs/beautypapers/01/02.webp", "full": "img/beautypapers/01/02.webp", "alt": "beautypapers", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 },
       { "type": "image", "thumb": "thmbs/beautypapers/01/04.webp", "full": "img/beautypapers/01/04.webp", "alt": "beautypapers", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 }
     ]
-  },  
-      {
+  },
+  {
     "id": "numero-china-carla-rossi",
     "category": "overview",
     "title": "NUMÉRO CHINA",
@@ -170,7 +182,6 @@ window.PORTFOLIO_PROJECTS = [
       { "type": "image", "thumb": "thmbs/numerochina/01/02.webp", "full": "img/numerochina/01/02.webp", "alt": "numerochina", "width": 350, "height": 227, "dataW": 1200, "dataH": 779 }
     ]
   },
-
   {
     "id": "krzysztof-jan",
     "category": "overview",
@@ -182,7 +193,7 @@ window.PORTFOLIO_PROJECTS = [
       { "type": "image", "thumb": "thmbs/img/krzysztofjan_01/02.webp", "full": "img/img/krzysztofjan_01/02.webp", "alt": "krzysztofjan", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 },
       { "type": "image", "thumb": "thmbs/img/krzysztofjan_01/03.webp", "full": "img/img/krzysztofjan_01/03.webp", "alt": "krzysztofjan", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 }    ]
   },
-    {
+  {
     "id": "sans-title-tess-petronio",
     "category": "overview",
     "title": "SANS TITLE",
@@ -194,7 +205,7 @@ window.PORTFOLIO_PROJECTS = [
       { "type": "image", "thumb": "thmbs/sanstitle/001/03.webp", "full": "img/sanstitle/001/03.webp", "alt": "sanstitle", "width": 233, "height": 350, "dataW": 800, "dataH": 1200 }
     ]
   },
-    {
+  {
     "id": "costume-sascha-oda",
     "category": "overview",
     "title": "",
@@ -203,19 +214,6 @@ window.PORTFOLIO_PROJECTS = [
     "media": [
       { "type": "image", "thumb": "thmbs/costume/saschaoda/01/01.webp", "full": "img/costume/saschaoda/01/01.webp", "alt": "costume", "width": 265, "height": 350, "dataW": 907, "dataH": 1200 },
       { "type": "image", "thumb": "thmbs/costume/saschaoda/01/02.webp", "full": "img/costume/saschaoda/01/02.webp", "alt": "costume", "width": 265, "height": 350, "dataW": 907, "dataH": 1200 }    ]
-  },
-      {
-    "id": "carl-diner",
-    "category": ["overview", "beauty"],
-    "title": "Carl Diner",
-    "line1": "",
-    "line2": "",
-    "media": [
-      { "type": "image", "thumb": "thmbs/img/carldiner_01/07.webp", "full": "img/img/carldiner_01/07.webp", "alt": "carldiner", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 },
-      { "type": "image", "thumb": "thmbs/img/carldiner_01/02.webp", "full": "img/img/carldiner_01/02.webp", "alt": "carldiner", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 },
-      { "type": "image", "thumb": "thmbs/img/carldiner_01/03.webp", "full": "img/img/carldiner_01/03.webp", "alt": "carldiner", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 },
-      { "type": "image", "thumb": "thmbs/img/carldiner_01/04.webp", "full": "img/img/carldiner_01/04.webp", "alt": "carldiner", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 }
-    ]
   },
   {
     "id": "beauty-02",
@@ -229,7 +227,7 @@ window.PORTFOLIO_PROJECTS = [
       { "type": "image", "thumb": "thmbs/beauty/beauty01/06.webp", "full": "img/beauty/beauty01/06.webp", "alt": "beauty", "width": 263, "height": 350, "dataW": 900, "dataH": 1200 }
     ]
   },
-    {
+  {
     "id": "beauty-lucie-rox",
     "category": "overview",
     "title": "Lucie Rox",
