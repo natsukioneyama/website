@@ -20,8 +20,8 @@
     const categories = [project.category, media.category].flat();
     return view === 'editorial' ? !categories.includes('beauty') : categories.includes(view);
   };
-  // COVERは1行2〜3点で大きく並べる。EDITORIAL・BEAUTYはOVERVIEWと同じ並べ方
-  const largeRows = view === 'cover';
+  // COVER・BEAUTYは1行2〜3点で大きく並べる。EDITORIALはOVERVIEWと同じ並べ方
+  const largeRows = view === 'cover' || view === 'beauty';
   const sequence = window.PORTFOLIO_PROJECTS.flatMap(project => project.media.map(media => ({project, media}))).filter(inView);
   const fine = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -296,7 +296,7 @@
       top += result.containerHeight + spacing;
     }
 
-    // COVER：1行を必ず2〜3点にする（基準は--cover-columns。1点だけ余る行は作らない）
+    // COVER・BEAUTY：1行を必ず2〜3点にする（基準は--cover-columns。1点だけ余る行は作らない）
     function placeLargeRows() {
       const items = sequence.map(({ media }) => ({ aspectRatio: media.dataW / media.dataH }));
       const columns = cssNumber('--cover-columns', 3);

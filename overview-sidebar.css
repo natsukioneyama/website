@@ -58,6 +58,9 @@
 /* 後ろに透けてキャプションやCloseと重なるため、表示中はタイトルとナビを隠す */
 .overview-page:has(#modal:not([hidden])) > :is(.brand, .header-bg, .nav-toggle, .index-header-nav) { visibility: hidden; }
 
+/* EDITORIALをナビから一時的に隠す（ページは残っている）。戻すときはこの2行を消す */
+.overview-page > .index-header-nav > [href="editorial.html"] { display: none; }
+
 /* 上部バーと、右上アイコンで開くメニュー（下の2カラム表示以外すべて） */
 .nav-toggle { display: none; }
 @media (max-width: 1023.98px), (max-width: 1100px) and (orientation: portrait) {
@@ -147,9 +150,9 @@
   .single-cap span { display: block; }
 }
 
-/* COVERで横に並べる数の基準（3か2）。EDITORIAL・BEAUTYはOVERVIEWと同じ並べ方。縦向きのスマホ・タブレットは1列表示 */
+/* COVERとBEAUTYで横に並べる数の基準（3か2）。EDITORIALはOVERVIEWと同じ並べ方。縦向きのスマホ・タブレットは1列表示 */
 .overview-page {
-  --cover-columns: 3;             /* COVER（cover.html） */
+  --cover-columns: 3;             /* COVER・BEAUTY共通 */
 }
 
 /* 2カラム表示。12.9/13インチのiPadは縦でも幅が1024px以上あるので、1100px以下は横向きのときだけ */
