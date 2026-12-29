@@ -573,12 +573,46 @@
     el.classList.toggle('no-ring', !viaKeyboard);
     el.focus({preventScroll:true});
   }
+  // マウス・トラックパッドのクリックで送る。画面の左右35%が前／次、中央30%は何もしない。
+  // タッチは対象外（スワイプと、余白のタップで閉じる動きはそのまま）
+  const CLICK_ZONE = 0.35;    // 左右それぞれの幅（画面幅に対する割合）
+  const CLOSE_GUARD = 44;     // Closeの文字のまわりで反応させない範囲（px）
+  const CLICK_SLOP = 5;       // これ以上動かしたらドラッグとみなす（px）
+  const OPEN_GUARD_MS = 400;  // サムネイルのダブルクリックで、開いた直後に送られるのを防ぐ
+  let press = null, openedAt = 0;
+  // -1＝前、1＝次、0＝何もしない
+  function clickDirection(x, y, target) {
+    if (target?.closest?.('#modal-close, .sv-controls')) return 0;
+    const close = $('modal-close').getBoundingClientRect();
+    if (x > close.left - CLOSE_GUARD && x < close.right + CLOSE_GUARD
+      && y > close.top - CLOSE_GUARD && y < close.bottom + CLOSE_GUARD) return 0;
+    const ratio = x / modal.clientWidth;
+    return ratio < CLICK_ZONE ? -1 : ratio >= 1 - CLICK_ZONE ? 1 : 0;
+  }
+  function showDirection(direction) {
+    modal.classList.toggle('is-prev', direction < 0);
+    modal.classList.toggle('is-next', direction > 0);
+  }
+  addEventListener('pointerdown', e => {
+    press = { mouse: e.pointerType === 'mouse', x: e.clientX, y: e.clientY, moved: false };
+    if (active === modal) showDirection(press.mouse ? clickDirection(e.clientX, e.clientY, e.target) : 0);
+  }, true);
+  addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    if (press && e.buttons && Math.hypot(e.clientX - press.x, e.clientY - press.y) > CLICK_SLOP) press.moved = true;
+    if (active === modal) showDirection(clickDirection(e.clientX, e.clientY, e.target));
+  }, { capture: true, passive: true });
+  // 続けてクリックしたときに、キャプションの文字が選択されないようにする
+  modal.addEventListener('mousedown', e => {
+    if (e.detail > 1 && !e.target.closest('.sv-controls')) e.preventDefault();
+  });
   function openModal(index, viaKeyboard = false) {
-    lock(modal); wheelSum = 0; wheelLast = 0; wheelCooldown = 0;
+    openedAt = performance.now();
+    lock(modal); showDirection(!viaKeyboard && press?.mouse ? clickDirection(press.x, press.y) : 0); wheelSum = 0; wheelLast = 0; wheelCooldown = 0;
     settle(index); focusInitial($('modal-close'), viaKeyboard);
   }
   $('modal-close').addEventListener('click', close);
-  // Background-click close. .modal-media is position:absolute;inset:0 - its own box
+  // Background-tap close (touch only - a mouse click pages instead, see below). .modal-media is position:absolute;inset:0 - its own box
   // always equals the full .stage rect, by design: the two-node slide transition
   // (see slide() above) needs outgoing/incoming to occupy that exact same box so
   // their translateX animations cross over each other correctly. That means a click
@@ -602,6 +636,13 @@
     return x >= left && x <= left + renderedW && y >= top && y <= top + renderedH;
   }
   modal.addEventListener('click', e => {
+    // マウスは左右の領域で送るだけ。閉じるのはCloseとEsc
+    if (press?.mouse) {
+      if (press.moved || performance.now() - openedAt < OPEN_GUARD_MS) return;
+      const direction = clickDirection(e.clientX, e.clientY, e.target);
+      if (direction) step(direction);
+      return;
+    }
     if (e.target === modal || e.target === stage || e.target.classList.contains('modal-video')) {
       close();
       return;

@@ -218,7 +218,7 @@ window.PORTFOLIO_PROJECTS = [
   },
       {
     "id": "carl-diner",
-    "category": "overview",
+    "category": ["overview", "beauty"],    
     "title": "Carl Diner",
     "line1": "",
     "line2": "",
@@ -231,7 +231,7 @@ window.PORTFOLIO_PROJECTS = [
   },
     {
     "id": "beauty-lucie-rox",
-    "category": ["overview", "beauty"],
+    "category": "overview",
     "title": "Lucie Rox",
     "line1": "",
     "line2": "",
