@@ -35,7 +35,7 @@ window.PORTFOLIO_PROJECTS = [
     "media": [
       { "type": "image", "category": "cover", "thumb": "thmbs/modernweeklystyle/september2026/felixcooper_01/01.webp", "full": "img/modernweeklystyle/september2026/felixcooper_01/01.webp", "alt": "Modern Weekly Style", "width": 263, "height": 350, "dataW": 900, "dataH": 1200 },
       { "type": "image", "thumb": "thmbs/modernweeklystyle/september2026/felixcooper_01/02.webp", "full": "img/modernweeklystyle/september2026/felixcooper_01/02.webp", "alt": "Modern Weekly Style", "width": 280, "height": 350, "dataW": 961, "dataH": 1200 },
-      { "type": "image", "category": "cover", "thumb": "thmbs/modernweeklystyle/september2026/felixcooper_01/03.webp", "full": "img/modernweeklystyle/september2026/felixcooper_01/03.webp", "alt": "Modern Weekly Style", "width": 263, "height": 350, "dataW": 900, "dataH": 1200 }    ]
+      { "type": "image", "thumb": "thmbs/modernweeklystyle/september2026/felixcooper_01/03.webp", "full": "img/modernweeklystyle/september2026/felixcooper_01/03.webp", "alt": "Modern Weekly Style", "width": 263, "height": 350, "dataW": 900, "dataH": 1200 }    ]
   },
   {
     "id": "voguecs",
