@@ -101,16 +101,6 @@ window.PORTFOLIO_PROJECTS = [
       { "type": "image", "thumb": "thmbs/beauty/marineleroy/02.webp", "full": "img/beauty/marineleroy/02.webp", "alt": "Marine Leroy", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 }
     ]
   },
-    {
-    "id": "givenchybeauty",
-    "category": ["overview", "beauty"],
-    "title": "Givenchy Beauty",
-    "line1": "",
-    "line2": "",
-    "media": [
-      { "type": "image", "thumb": "thmbs/beauty/beauty02/01.webp", "full": "img/beauty/beauty02/01.webp", "alt": "Givenchy Beauty", "width": 280, "height": 350, "dataW": 960, "dataH": 1200 }
-    ]
-  },
   {
     "id": "10+-daniel-stier-02",
     "category": ["overview", "beauty"],
