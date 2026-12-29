@@ -141,6 +141,14 @@
   .single-cap span { display: block; }
 }
 
+/* OVERVIEWのMasonry（各作品の1枚）。縦向きのスマホ・タブレットは1列表示 */
+.overview-page {
+  --masonry-columns: 2;           /* 幅1091px以下の列の数 */
+  --masonry-gap: 10px;            /* 写真どうしの余白 */
+}
+@media (min-width: 1092px) { .overview-page { --masonry-columns: 3; } }
+.jl-item[hidden] { display: none; }
+
 /* COVERで横に並べる数の基準（3か2）。EDITORIAL・BEAUTYはOVERVIEWと同じ並べ方。縦向きのスマホ・タブレットは1列表示 */
 .overview-page {
   --cover-columns: 3;             /* COVER（cover.html） */

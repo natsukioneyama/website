@@ -22,6 +22,10 @@
   };
   // COVERは1行2〜3点で大きく並べる。EDITORIAL・BEAUTYはOVERVIEWと同じ並べ方
   const largeRows = view === 'cover';
+  // OVERVIEWはMasonry：各作品の1枚だけを列に並べる（"masonry"のあるmedia。なければ先頭）。
+  // 1列表示とLightboxでは、これまでどおり全点を見せる
+  const masonry = !view;
+  const cover = project => project.media.find(media => media.masonry) || project.media[0];
   const sequence = window.PORTFOLIO_PROJECTS.flatMap(project => project.media.map(media => ({project, media}))).filter(inView);
   const fine = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -117,7 +121,7 @@
       node.loop = true;
       node.playsInline = true;
       node.preload = 'none';
-      if (m.thumb) node.poster = m.thumb;
+      if (m.thumb) node.poster = masonry && m.masonry || m.thumb;
       // srcはsetSingle()が表示モードに合わせて設定
       videos.add(node);
       observer.observe(node);
@@ -217,6 +221,7 @@
     if (single && active === modal) close();
     buttons.forEach((button, i) => {
       const { project, media } = sequence[i];
+      button.hidden = masonry && !single && media !== cover(project);
       toggleCredit(i, false);
       if (!single || media.type === 'video') button.removeAttribute('aria-pressed');
       button.setAttribute('aria-label', single && media.type !== 'video'
@@ -230,7 +235,7 @@
       }
       const image = button.querySelector('img');
       // 1行2〜3点の並べ方は1枚が大きいので、横並びでも大きい画像を使う
-      const src = single || largeRows ? media.full : media.thumb;
+      const src = single || largeRows ? media.full : masonry ? media.masonry || media.full : media.thumb;
       // 読み込み済みの大きい画像は、サムネイル表示に戻ってもそのまま使う
       if (image.getAttribute('src') === src || (!single && image.naturalWidth)) return;
       image.src = src;
@@ -244,7 +249,7 @@
     if (rendered && nextSingle === single) { layout(); return; }
     // 回転などで表示が切り替わっても、見ていた写真の位置を保つ
     // （Lightbox表示中はその写真、それ以外は画面の一番上に見えている写真）
-    const anchor = active === modal ? buttons[current]
+    let anchor = active === modal ? buttons[current]
       : rendered && (active ? scrollY : window.scrollY) > 0
         ? buttons.find(button => button.getBoundingClientRect().bottom > 120) : null;
     setSingle(nextSingle);
@@ -252,6 +257,8 @@
     rendered = true;
     syncVideos();
     if (!anchor) return;
+    // Masonryに出ていない写真を見ていたときは、同じ作品の代表の1枚を目印にする
+    if (anchor.hidden) anchor = buttonsByProject.get(sequence[buttons.indexOf(anchor)].project.id).find(button => !button.hidden);
     const offset = parseFloat(getComputedStyle($('overview')).paddingTop);
     const y = Math.max(0, anchor.getBoundingClientRect().top - document.body.getBoundingClientRect().top - offset);
     if (active) { scrollY = y; document.body.style.top = -y + 'px'; } else window.scrollTo(0, y);
@@ -283,6 +290,24 @@
         y += height + gap;
       });
       grid.style.height = (y - gap) + 'px';
+      return;
+    }
+    // Masonry：いちばん短い列の下へ順に置く。列の数と余白はoverview-sidebar.css
+    if (masonry) {
+      const gap = cssNumber('--masonry-gap', 10);
+      const heights = Array(cssNumber('--masonry-columns', 3)).fill(0);
+      const columnWidth = (width - gap * (heights.length - 1)) / heights.length;
+      sequence.forEach(({ media }, i) => {
+        if (buttons[i].hidden) return;
+        const column = heights.indexOf(Math.min(...heights));
+        const height = columnWidth * media.dataH / media.dataW;
+        Object.assign(buttons[i].style, {
+          position: 'absolute', left: column * (columnWidth + gap) + 'px', top: heights[column] + 'px',
+          width: columnWidth + 'px', height: height + 'px',
+        });
+        heights[column] += height + gap;
+      });
+      grid.style.height = (Math.max(...heights) - gap) + 'px';
       return;
     }
     const boxes = [];
